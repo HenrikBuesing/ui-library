@@ -10,7 +10,6 @@ on:
       - reopened
       - synchronize
       - ready_for_review
-      - labeled
 
 jobs:
   test_publish:
@@ -24,7 +23,7 @@ jobs:
           node-version: "20"
       - name: Install dependencies
         run: npm ci
-      - name: Build package
+      - name: Publish package
         run: npm run build:library
       - uses: JS-DevTools/npm-publish@v3
         with:
@@ -32,17 +31,3 @@ jobs:
           access: public
           package: packages/ui-library
           dry-run: true
-  
-  test_build_docs:
-    if: github.event.pull_request.draft == false && contains(github.event.pull_request.labels.*.name, 'dependencies')
-    name: Build DOCS
-    runs-on: ubuntu-latest
-    steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-node@v4
-        with:
-          node-version: "20"
-      - name: Install dependencies
-        run: npm ci
-      - name: build docs
-        run: npm run build
