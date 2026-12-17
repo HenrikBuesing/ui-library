@@ -28,7 +28,7 @@ export function Select(props: SelectProps) {
 
   const listId = useId();
   const buttonRef = useRef<HTMLButtonElement>(null);
-  const searchFieldRef = useRef<HTMLDivElement>(null);
+  const searchRef = useRef<HTMLInputElement>(null);
   const listRef = useRef<HTMLDivElement>(null);
   const wrapperRef = useRef<HTMLDivElement>(null);
 
@@ -111,7 +111,7 @@ export function Select(props: SelectProps) {
   function onKeyDown(e: KeyboardEvent<HTMLButtonElement | HTMLInputElement>) {
     if (disabled || e.nativeEvent.isComposing) return;
 
-    const isSearchInput = e.currentTarget.tagName === 'INPUT';
+    const isSearchInput = e.currentTarget === searchRef.current;
 
     switch (e.key) {
       case 'ArrowDown':
@@ -180,7 +180,7 @@ export function Select(props: SelectProps) {
     if (!open) return;
     if (disabled) return setOpen(false);
 
-    if (searchable) searchFieldRef.current?.querySelector('input')?.focus();
+    if (searchable) searchRef.current?.focus();
 
     const ownerDocument = wrapperRef.current?.ownerDocument;
 
@@ -194,7 +194,7 @@ export function Select(props: SelectProps) {
 
   useEffect(() => {
     const list = listRef.current;
-    const option = activeOptionId && list?.ownerDocument.querySelector(`#${activeOptionId}`);
+    const option = activeOptionId && list?.ownerDocument.getElementById(activeOptionId);
     if (!list || !option) return;
 
     const listBounds = list.getBoundingClientRect();
@@ -248,13 +248,13 @@ export function Select(props: SelectProps) {
         aria-hidden={!open}
         className={cls([styles.optionsList, open && styles.open, openPosition === 'top' ? styles.top : styles.bottom])}
         onMouseDown={searchable ? event => {
-          const searchInput = searchFieldRef.current?.querySelector('input');
-          if (event.target !== searchInput && event.target !== listRef.current) event.preventDefault();
+          if (event.target !== searchRef.current && event.target !== listRef.current) event.preventDefault();
         } : undefined}
       >
         {searchable &&
-          <div className={styles.searchField} ref={searchFieldRef}>
+          <div className={styles.searchField}>
             <Input
+              ref={searchRef}
               label={searchPlaceholder}
               variant='outlined'
               type='text'
