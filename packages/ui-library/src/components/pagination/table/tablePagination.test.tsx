@@ -12,10 +12,10 @@ describe('general', () => {
     const pagination = container.getElementsByClassName('pagination')[0];
     expect(pagination).toBeDefined();
 
-    const prevButton = pagination.getElementsByClassName('button')[0] as HTMLButtonElement;
+    const prevButton = pagination.getElementsByTagName('button')[0];
     expect(prevButton.disabled).toBeTruthy();
 
-    const nextButton = pagination.getElementsByClassName('button')[1] as HTMLButtonElement;
+    const nextButton = pagination.getElementsByTagName('button')[1];
     expect(nextButton.disabled).toBeFalsy();
   });
 
@@ -36,12 +36,12 @@ describe('general', () => {
     const onChange = vi.fn();
     const {container} = render(<TablePagination entries={entries} rows={rows} onChange={onChange}/>);
 
-    const nextButton = container.getElementsByClassName('button')[1];
+    const nextButton = container.getElementsByTagName('button')[1];
     fireEvent.click(nextButton);
 
     expect(onChange).toHaveBeenCalledWith(2, 10);
 
-    const prevButton = container.getElementsByClassName('button')[0];
+    const prevButton = container.getElementsByTagName('button')[0];
     expect(prevButton.disabled).toBeFalsy();
 
     fireEvent.click(prevButton);
@@ -59,10 +59,10 @@ describe('general', () => {
     const text = container.getElementsByTagName('p')[0];
     expect(text.textContent).toEqual('41-50 of 50');
 
-    const prevButton = container.getElementsByClassName('button')[0];
+    const prevButton = container.getElementsByTagName('button')[0];
     expect(prevButton.disabled).toBeFalsy();
 
-    const nextButton = container.getElementsByClassName('button')[1];
+    const nextButton = container.getElementsByTagName('button')[1];
     expect(nextButton.disabled).toBeTruthy();
   });
 
@@ -71,7 +71,7 @@ describe('general', () => {
     const text = container.getElementsByTagName('p')[0];
     expect(text.textContent).toEqual('1-10 of 50');
 
-    const prevButton = container.getElementsByClassName('button')[0];
+    const prevButton = container.getElementsByTagName('button')[0];
     expect(prevButton.disabled).toBeTruthy();
   });
 });
