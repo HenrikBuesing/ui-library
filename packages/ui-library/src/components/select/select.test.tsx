@@ -1,4 +1,5 @@
 import {render, screen, fireEvent, within} from '@testing-library/react';
+import userEvent from '@testing-library/user-event';
 import {describe, expect, test, vi} from 'vitest';
 import type {SelectProps} from './types';
 import React, {useState} from 'react';
@@ -136,7 +137,7 @@ describe('Select component', () => {
     const outside = screen.getByText('Outside');
     fireEvent.pointerDown(outside);
 
-    expect(list.getAttribute('class')?.includes('open')).toBe(false);
+    expect(screen.queryByRole('listbox')).toBeNull();
     expect(selectButton.getAttribute('aria-expanded')).toBe('false');
   });
 
@@ -295,13 +296,117 @@ describe('Select component', () => {
     const selectButton = screen.getByRole('button', { name: /Pick/i });
     fireEvent.click(selectButton);
 
-    const listbox = screen.getByRole('listbox');
-    expect(listbox.className).toContain('open');
+    expect(screen.getByRole('listbox')).toBeDefined();
 
     const outsideButton = screen.getByText('Outside');
     fireEvent.pointerDown(outsideButton);
 
-    expect(listbox.className).not.toContain('open');
+    expect(screen.queryByRole('listbox')).toBeNull();
     expect(selectButton.getAttribute('aria-expanded')).toBe('false');
+  });
+});
+
+describe('Searchable Select', () => {
+  test('filters grouped labels and skips disabled options when selecting from the search field', async () => {
+    const user = userEvent.setup();
+    const onChange = vi.fn();
+    render(
+      <Select
+        searchable
+        searchPlaceholder='Find a fruit'
+        value=''
+        onChange={onChange}
+        placeholder='Pick a fruit'
+        options={[
+          {label: 'Unavailable', disabled: true, options: [{value: 'cranberry', label: 'Cranberry'}]},
+          {label: 'Berries', options: [
+            {value: 'raspberry', label: 'Black Raspberry', disabled: true},
+            {value: 'blackberry', label: 'Black Berry'},
+            {value: 'blueberry', label: 'Blue Berry'},
+          ]},
+          {label: 'Citrus', options: [{value: 'orange', label: 'Orange'}]},
+        ]}
+      />
+    );
+
+    const button = screen.getByRole('button');
+    await user.tab();
+    await user.keyboard('{Enter}');
+    const search = screen.getByRole<HTMLInputElement>('combobox', {name: 'Find a fruit'});
+    expect(document.activeElement).toBe(search);
+
+    await user.tab({shift: true});
+    expect(document.activeElement).toBe(button);
+    const [label] = search.labels ?? [];
+    expect(label).toBeInstanceOf(HTMLLabelElement);
+    await user.click(label);
+    expect(document.activeElement).toBe(search);
+
+    await user.type(search, ' BERRY ');
+    expect(screen.queryByRole('group', {name: 'Citrus'})).toBeNull();
+    expect(screen.getByRole('option', {name: 'Cranberry'}).getAttribute('aria-disabled')).toBe('true');
+    expect(screen.getByRole('option', {name: 'Black Raspberry'}).getAttribute('aria-disabled')).toBe('true');
+    expect(search.getAttribute('aria-activedescendant')).toBe(screen.getByRole('option', {name: 'Black Berry'}).id);
+
+    await user.keyboard('{ArrowDown}{Enter}');
+    expect(onChange).toHaveBeenCalledExactlyOnceWith('blueberry');
+    expect(screen.queryByRole('listbox')).toBeNull();
+    expect(document.activeElement).toBe(button);
+  });
+
+  test('keeps multi selections across queries and resets search after closing', async () => {
+    const user = userEvent.setup();
+    function Controlled() {
+      const [value, setValue] = useState(['apple']);
+      return <Select multi searchable value={value} onChange={setValue} options={options} placeholder='Pick fruit'/>;
+    }
+
+    render(<Controlled />);
+    const button = screen.getByRole('button');
+    await user.click(button);
+    const search = screen.getByRole('combobox');
+
+    await user.type(search, 'banana');
+    await user.click(screen.getByRole('option', {name: 'Banana'}));
+    expect(button.textContent).toBe('Apple, Banana');
+    expect(document.activeElement).toBe(search);
+    expect(search).toHaveProperty('value', 'banana');
+
+    await user.clear(search);
+    await user.type(search, 'pear');
+    expect(within(screen.getByRole('listbox')).queryAllByRole('option')).toHaveLength(0);
+    expect(search.hasAttribute('aria-activedescendant')).toBe(false);
+    await user.keyboard('{Enter}');
+    expect(button.textContent).toBe('Apple, Banana');
+
+    await user.keyboard('{Escape}');
+    expect(document.activeElement).toBe(button);
+    expect(screen.queryByRole('combobox')).toBeNull();
+    await user.keyboard('{ArrowDown}');
+    expect(screen.getByRole('combobox')).toHaveProperty('value', '');
+    expect(screen.getAllByRole('option', {selected: true})).toHaveLength(2);
+
+    await user.click(button);
+    expect(screen.queryByRole('combobox')).toBeNull();
+    expect(document.activeElement).toBe(button);
+  });
+
+  test('closes on Tab and cannot open when disabled', async () => {
+    const user = userEvent.setup();
+    const {rerender} = render(
+      <>
+        <Select searchable value='' onChange={vi.fn()} options={options} placeholder='Pick fruit'/>
+        <button>Next</button>
+      </>
+    );
+
+    await user.click(screen.getByRole('button', {name: 'Pick fruit'}));
+    await user.tab();
+    expect(document.activeElement).toBe(screen.getByRole('button', {name: 'Next'}));
+    expect(screen.queryByRole('combobox')).toBeNull();
+
+    rerender(<Select searchable disabled value='' onChange={vi.fn()} options={options} placeholder='Pick fruit'/>);
+    await user.click(screen.getByRole('button', {name: 'Pick fruit'}));
+    expect(screen.queryByRole('combobox')).toBeNull();
   });
 });
