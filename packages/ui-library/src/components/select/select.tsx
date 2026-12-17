@@ -1,11 +1,11 @@
-import React, {type KeyboardEvent, useEffect, useMemo, useRef, useState} from 'react';
+import React, {type KeyboardEvent, useEffect, useId, useMemo, useRef, useState} from 'react';
+import type {RenderItem, RenderOption, SelectProps} from './types';
 import global from '../common/styles/global.module.scss';
-import type {RenderItem, SelectProps} from './types';
 import addAttribution from '@utils/addAttribution';
 import styles from './select.module.scss';
 import cls from '@utils/conditionalClass';
 import {Option} from './option';
-import {useId} from 'react';
+import {Input} from '../input';
 
 export function Select(props: SelectProps) {
   const {
@@ -16,55 +16,77 @@ export function Select(props: SelectProps) {
     openPosition = 'bottom',
     options,
     placeholder,
+    searchable,
+    searchPlaceholder = 'Search options',
     value,
     width
   } = props;
 
   const [open, setOpen] = useState(false);
-  const [activeIndex, setActiveIndex] = useState(0);
+  const [activeIndex, setActiveIndex] = useState(-1);
+  const [query, setQuery] = useState('');
 
   const listId = useId();
   const buttonRef = useRef<HTMLButtonElement>(null);
+  const searchRef = useRef<HTMLInputElement>(null);
+  const listRef = useRef<HTMLDivElement>(null);
   const wrapperRef = useRef<HTMLDivElement>(null);
 
   const renderItems = useMemo(() => {
-    const items: RenderItem[] = [];
+    let index = 0;
 
-    for (const item of options) {
+    return options.map((item): RenderItem => {
       if ('options' in item) {
-        items.push({ type: 'group', label: item.label });
-
-        for (const opt of item.options) {
-          items.push({
-            type: 'option',
-            option: opt,
-            groupDisabled: item.disabled ?? false,
-            index: items.length
-          });
-        }
-      } else {
-        items.push({
-          type: 'option',
-          option: item,
-          groupDisabled: false,
-          index: items.length
-        });
+        return {
+          label: item.label,
+          options: item.options.map(option => ({
+            option,
+            disabled: item.disabled === true || option.disabled === true,
+            index: index++
+          }))
+        };
       }
-    }
 
-    return items;
+      return {option: item, disabled: Boolean(item.disabled), index: index++};
+    });
   }, [options]);
-  const flatOptions = renderItems.filter(i => i.type === 'option');
-  const selectedOptions = flatOptions.filter(opt => multi ? value.includes(opt.option.value) : opt.option.value === value);
+
+  const flatOptions = renderItems.flatMap(item => 'options' in item ? item.options : [item]);
+  const selectedOptions = flatOptions.filter(item => multi ? value.includes(item.option.value) : item.option.value === value);
 
   const displayLabel = selectedOptions.length === 0 ? placeholder : selectedOptions.map(o => o.option.label).join(', ');
 
+  const visibleItems = useMemo(() => {
+    const search = searchable ? query.trim().toLowerCase() : '';
+    if (!search) return renderItems;
+
+    const matches = (item: RenderOption) => item.option.label.toLowerCase().includes(search);
+
+    return renderItems.reduce<RenderItem[]>((items, item) => {
+      if ('options' in item) {
+        const matchingOptions = item.options.filter(matches);
+        if (matchingOptions.length) items.push({...item, options: matchingOptions});
+      } else if (matches(item)) {
+        items.push(item);
+      }
+
+      return items;
+    }, []);
+  }, [query, renderItems, searchable]);
+
+  const visibleOptions = visibleItems.flatMap(item => 'options' in item ? item.options : [item]);
+  const enabledOptions = visibleOptions.filter(item => !item.disabled);
+  const activeOption = enabledOptions.find(item => item.index === activeIndex) ?? enabledOptions[0];
+  const activeOptionId = open && activeOption ? `${listId}-option-${activeOption.index}` : undefined;
+
   function handleSelect(val: string) {
+    if (!open || disabled) return;
+
     if (multi) {
       let newValue: string[];
 
       if (value.includes(val)) {
-        newValue = value.filter(v => v !== val)
+        newValue = value.filter(v => v !== val);
       } else {
         newValue = [...value, val];
       }
@@ -80,112 +102,136 @@ export function Select(props: SelectProps) {
   function openList() {
     if (disabled) return;
 
-    const selectedItem = flatOptions.find(i => i.type === 'option' && i.option.value === value);
-
-    if (selectedItem) {
-      setActiveIndex(selectedItem.index);
-    } else {
-      const first = flatOptions.find(i => i.type === 'option' && !i.option.disabled && !i.groupDisabled);
-
-      setActiveIndex(first ? first.index : 0);
-    }
-
+    const selectedItem = selectedOptions.find(item => !multi && !item.disabled);
+    setActiveIndex(selectedItem?.index ?? -1);
+    setQuery('');
     setOpen(true);
   }
 
-  function closeList() {
-    setOpen(false);
-  }
+  function onKeyDown(e: KeyboardEvent<HTMLButtonElement | HTMLInputElement>) {
+    if (disabled || e.nativeEvent.isComposing) return;
 
-  function onKeyDown(e: KeyboardEvent<HTMLButtonElement>) {
-    if (disabled) return;
+    const isSearchInput = e.currentTarget === searchRef.current;
 
     switch (e.key) {
       case 'ArrowDown':
+      case 'ArrowUp': {
         e.preventDefault();
 
-        return !open ? openList() : setActiveIndex(i => getNextEnabledIndex(i, 1));
-      case 'ArrowUp':
-        e.preventDefault();
-
-        return !open ? openList() : setActiveIndex(i => getNextEnabledIndex(i, -1));
-      case 'Home': {
-        e.preventDefault();
-
-        const first = flatOptions.find(i => !i.option.disabled && !i.groupDisabled);
-
-        if (first) setActiveIndex(first.index);
-
-        break;
-      }
-      case 'End': {
-        e.preventDefault();
-
-        for (let i = renderItems.length - 1; i >= 0; i--) {
-          const item = renderItems[i];
-          if (item.type === 'option' && !item.option.disabled && !item.groupDisabled) {
-            setActiveIndex(i);
-            break;
-          }
+        if (!open) {
+          openList();
+          break;
         }
 
+        const position = enabledOptions.indexOf(activeOption);
+        const next = enabledOptions[position + (e.key === 'ArrowDown' ? 1 : -1)];
+        if (next) setActiveIndex(next.index);
+        break;
+      }
+      case 'Home':
+      case 'End': {
+        if (!open || isSearchInput) break;
+        e.preventDefault();
+
+        const item = e.key === 'Home' ? enabledOptions[0] : enabledOptions.at(-1);
+        if (item) setActiveIndex(item.index);
         break;
       }
       case 'Enter':
       case ' ': {
+        if (e.key === ' ' && isSearchInput) break;
         e.preventDefault();
 
-        const activeItem = renderItems[activeIndex];
-        
-        if (activeItem?.type === 'option' && !activeItem.option.disabled && !activeItem.groupDisabled) {
-          handleSelect(activeItem.option.value);
+        if (!open) {
+          openList();
+        } else if (activeOption) {
+          handleSelect(activeOption.option.value);
         }
-
         break;
       }
       case 'Escape':
-        return closeList();
+        if (open) {
+          e.preventDefault();
+          e.stopPropagation();
+          setOpen(false);
+          if (isSearchInput) buttonRef.current?.focus();
+        }
+        break;
     }
   }
 
-  function getNextEnabledIndex(start: number, direction: 1 | -1) {
-    let index = start + direction;
-
-    while (index >= 0 && index < renderItems.length) {
-      const item = renderItems[index];
-
-      if (item.type === 'option' && !item.option.disabled && !item.groupDisabled) {
-        return index;
-      }
-
-      index += direction;
-    }
-
-    return start;
+  function renderOption(item: RenderOption) {
+    return (
+      <Option
+        key={item.option.value}
+        option={item.option}
+        disabled={item.disabled}
+        active={activeOption?.index === item.index}
+        value={value}
+        index={item.index}
+        onSelect={handleSelect}
+        setActiveIndex={setActiveIndex}
+        listId={listId}
+      />
+    );
   }
 
   useEffect(() => {
     if (!open) return;
+    if (disabled) return setOpen(false);
+
+    if (searchable) searchRef.current?.focus();
+
+    const ownerDocument = wrapperRef.current?.ownerDocument;
 
     function handleClickOutside(event: MouseEvent) {
       if (wrapperRef.current && !wrapperRef.current.contains(event.target as Node)) setOpen(false);
     }
 
-    document.addEventListener('pointerdown', handleClickOutside);
-    return () => document.removeEventListener('pointerdown', handleClickOutside);
-  }, [open]);
+    ownerDocument?.addEventListener('pointerdown', handleClickOutside);
+    return () => ownerDocument?.removeEventListener('pointerdown', handleClickOutside);
+  }, [disabled, open, searchable]);
+
+  useEffect(() => {
+    const list = listRef.current;
+    const option = activeOptionId && list?.ownerDocument.getElementById(activeOptionId);
+    if (!list || !option) return;
+
+    const listBounds = list.getBoundingClientRect();
+    const optionBounds = option.getBoundingClientRect();
+    if (optionBounds.top < listBounds.top) {
+      list.scrollTop += optionBounds.top - listBounds.top;
+    } else if (optionBounds.bottom > listBounds.bottom) {
+      list.scrollTop += optionBounds.bottom - listBounds.bottom;
+    }
+  }, [activeOptionId, visibleItems]);
 
   return (
-    <div className={cls([styles.selectWrapper, dark && global.dark])} ref={wrapperRef} style={{width: width, minWidth: width}}>
+    <div
+      className={cls([styles.selectWrapper, dark && global.dark])}
+      ref={wrapperRef}
+      style={{width: width, minWidth: width}}
+      onBlur={searchable && open ? event => {
+        if (!event.currentTarget.contains(event.relatedTarget)) setOpen(false);
+      } : undefined}
+    >
       <button
         ref={buttonRef}
         type={'button'}
         aria-haspopup={'listbox'}
         aria-expanded={open}
         aria-controls={listId}
-        aria-activedescendant={open && activeIndex >= 0 ? `${listId}-option-${activeIndex}` : undefined}
+        aria-activedescendant={searchable ? undefined : activeOptionId}
         disabled={disabled}
-        onClick={() => (open ? closeList() : openList())}
+        onMouseDown={open && searchable ? event => event.preventDefault() : undefined}
+        onClick={() => {
+          if (open) {
+            setOpen(false);
+            if (searchable) buttonRef.current?.focus();
+          } else {
+            openList();
+          }
+        }}
         onKeyDown={onKeyDown}
         className={cls([styles.trigger, disabled && styles.disabled])}
         aria-label={displayLabel}
@@ -198,29 +244,45 @@ export function Select(props: SelectProps) {
         </svg>
       </button>
 
-      <div id={listId} role="listbox" className={cls([styles.optionsList, open && styles.open, openPosition === 'top' ? styles.top : styles.bottom])}>
-        <div className={styles.scrollArea}>
-          {renderItems.map(item => {
-            if (item.type === 'group') {
-              return (
-                <div key={`group-${item.label}`} className={styles.group}>{item.label}</div>
-              );
-            }
+      <div
+        aria-hidden={!open}
+        className={cls([styles.optionsList, open && styles.open, openPosition === 'top' ? styles.top : styles.bottom])}
+        onMouseDown={searchable ? event => {
+          if (event.target !== searchRef.current && event.target !== listRef.current) event.preventDefault();
+        } : undefined}
+      >
+        {searchable &&
+          <div className={styles.searchField}>
+            <Input
+              ref={searchRef}
+              label={searchPlaceholder}
+              variant='outlined'
+              type='text'
+              role='combobox'
+              autoComplete='off'
+              aria-autocomplete='list'
+              aria-expanded={open}
+              aria-controls={listId}
+              aria-activedescendant={activeOptionId}
+              disabled={!open || disabled}
+              value={query}
+              onChange={event => {
+                setQuery(event.target.value);
+                setActiveIndex(-1);
+              }}
+              onKeyDown={onKeyDown}
+            />
+          </div>
+        }
 
-            return (
-              <Option
-                key={item.option.value}
-                option={item.option}
-                disabled={item.groupDisabled || item.option.disabled}
-                activeIndex={activeIndex}
-                value={value}
-                index={item.index}
-                onSelect={handleSelect}
-                setActiveIndex={setActiveIndex}
-                listId={listId}
-              />
-            );
-          })}
+        <div id={listId} role='listbox' ref={listRef} aria-label={placeholder} aria-multiselectable={multi} className={styles.scrollArea}>
+          {visibleItems.map(item => 'options' in item ?
+            <div key={`group-${item.label}`} role='group' aria-label={item.label}>
+              <div className={styles.group} aria-hidden>{item.label}</div>
+              
+              {item.options.map(renderOption)}
+            </div>
+           : renderOption(item))}
         </div>
       </div>
     </div>

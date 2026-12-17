@@ -1,4 +1,4 @@
-import React, {cloneElement, isValidElement, type ReactElement} from 'react';
+import React, {cloneElement, forwardRef, isValidElement, type ReactElement} from 'react';
 import type {InputProps, InternalDecoratorProps} from './types';
 import global from '../common/styles/global.module.scss';
 import {InputDecorator} from './inputDecorator';
@@ -6,7 +6,7 @@ import {useStableId} from '@utils/getId';
 import Wrapper from './internal/wrapper';
 import styles from './input.module.scss';
 
-export function Input(props: Omit<InputProps, 'placeholder'>) {
+export const Input = forwardRef<HTMLInputElement, Omit<InputProps, 'placeholder' | 'ref'>>(function Input(props, ref) {
   const {
     children,
     dark,
@@ -31,6 +31,7 @@ export function Input(props: Omit<InputProps, 'placeholder'>) {
   return (
     <Wrapper dark={dark} error={error} helpId={helpId} helpText={helpText} id={ID} label={label} required={required} variant={variant}>
       <input
+        ref={ref}
         id={ID}
         className={`${styles.input} ${global.fontMedium}`}
         placeholder={''}
@@ -42,4 +43,4 @@ export function Input(props: Omit<InputProps, 'placeholder'>) {
       {decoratedChild}
     </Wrapper>
   );
-}
+});
