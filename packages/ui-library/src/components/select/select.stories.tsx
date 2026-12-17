@@ -9,6 +9,8 @@ const meta = {
   component: Select,
   argTypes: {
     placeholder: {control: 'text'},
+    searchable: {control: 'boolean'},
+    searchPlaceholder: {control: 'text'},
     disabled: {control: 'boolean'},
     dark: {control: 'boolean'},
     openPosition: {control: 'select', options: ['top', 'bottom']},
@@ -101,7 +103,7 @@ export const Options: Story = {
   },
 };
 
-export const MultiSelect: Story = {
+export const MultiSelect = {
   render: (args: SelectProps) => {
     if (!args.multi) {
       throw new Error('Options story is multi-select only');
@@ -118,6 +120,16 @@ export const MultiSelect: Story = {
   parameters: {
     controls: {exclude: ['multi', 'value']}
   },
+} satisfies Story;
+
+export const Searchable: Story = {
+  ...GroupedOptions,
+  args: {...GroupedOptions.args, searchable: true, searchPlaceholder: 'Fruits & Veggies'},
+};
+
+export const SearchableMultiSelect: Story = {
+  ...MultiSelect,
+  args: {...MultiSelect.args, value: [], searchable: true},
 };
 
 export const CustomWidth: Story = {

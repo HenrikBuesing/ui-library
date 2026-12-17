@@ -14,8 +14,8 @@ export type SelectOptionGroup = {
 }
 
 export type OptionProps = {
-  activeIndex: number;
-  disabled: boolean | undefined;
+  active: boolean;
+  disabled: boolean;
   index: number;
   listId: string;
   onSelect: (val: string) => void;
@@ -29,6 +29,8 @@ export type SelectProps = BaseProps & {
   placeholder: string;
   disabled?: boolean;
   openPosition?: 'top' | 'bottom';
+  searchable?: boolean;
+  searchPlaceholder?: string;
   width?: CSSProperties['width'];
 } & ({
   onChange: (value: string) => void;
@@ -40,12 +42,13 @@ export type SelectProps = BaseProps & {
   value: string[]
 });
 
-export type RenderItem = {
-  type: 'group';
-  label: string
-} | {
-  type: 'option';
+export type RenderOption = {
   option: SelectOption;
-  groupDisabled: boolean;
+  disabled: boolean;
   index: number;
+};
+
+export type RenderItem = RenderOption | {
+  label: string;
+  options: RenderOption[];
 };

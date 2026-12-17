@@ -5,7 +5,7 @@ import React from 'react';
 
 export function Option(props: OptionProps) {
   const {
-    activeIndex,
+    active,
     disabled,
     index,
     listId,
@@ -15,18 +15,16 @@ export function Option(props: OptionProps) {
     value,
   } = props;
 
-  const isActive = index === activeIndex;
   const isSelected = Array.isArray(value) ? value.includes(option.value) : value === option.value;
 
   return (
     <div
-      key={option.value}
       id={`${listId}-option-${index}`}
       role='option'
       aria-selected={isSelected}
       aria-disabled={disabled}
-      className={cls([styles.option, isActive && styles.active, isSelected && styles.selected, disabled && styles.disabled])}
-      onMouseEnter={() => setActiveIndex(index)}
+      className={cls([styles.option, active && styles.active, isSelected && styles.selected, disabled && styles.disabled])}
+      onMouseEnter={() => {if (!disabled) setActiveIndex(index);}}
       onClick={() => {if (!disabled) onSelect(option.value);}}
     >
       {option.label}

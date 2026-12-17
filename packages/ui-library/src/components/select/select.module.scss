@@ -85,6 +85,10 @@
       }
     }
 
+    .searchField {
+      padding: var(--uil-m) var(--uil-xs) var(--uil-xs);
+    }
+
     .scrollArea {
       max-height: 200px;
       overflow-y: auto;
