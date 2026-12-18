@@ -1,0 +1,66 @@
+---
+title: Checkbox
+description: Showcase and usage guide of the checkbox component
+---
+
+import DefaultCheck, {ChecksColored, ChecksContent} from '@/components/examples/checkbox';
+
+The checkbox component is a UI element that allows users to select or deselect an option.
+
+<DefaultCheck/>
+
+<CodeDetails
+  lang="jsx"
+  code={`<Checkbox checked={checked} onChange={(e) => {setChecked(e.target.checked)}}/>
+  <Checkbox defaultChecked/>
+  <Checkbox disabled/>
+  <Checkbox defaultChecked disabled/>`}
+/>
+
+## Content
+The `children` prop allows you to add extra content to the checkbox component. \
+This content is rendered within a `label` element that is associated with the checkbox input.
+
+<ChecksContent/>
+
+<CodeDetails
+  lang="jsx"
+  code={`<Checkbox checked={checked} onChange={(e) => {setChecked(e.target.checked)}}>
+    Checkbox content
+  </Checkbox>
+
+  <Checkbox disabled>
+    Disabled checkbox content
+  </Checkbox>`}
+/>
+
+## Color
+
+You can customize the checkmark color using any value supported by the `background-color` property in CSS, such as `red`, `#11aa33`, or `rgb(0,0,0)`.
+
+<ChecksColored/>
+
+<CodeDetails
+  lang="jsx"
+  code={`<Checkbox color={'red'} defaultChecked/>
+  <Checkbox color={'#11aa33'} defaultChecked/>
+  <Checkbox color={'#1694d8'} defaultChecked/>
+  <Checkbox color={'rgb(181,46,213)'} defaultChecked/>
+  <Checkbox color={'rgb(0,0,0)'} defaultChecked disabled/>`}
+/>
+
+<Callout>
+  The color of a disabled checkbox cannot be overwritten.
+</Callout>
+
+## Props
+
+| Name | Type | Default | Description |
+| --- | --- | --- | --- |
+| children | `node` | - | Content of the component |
+| color | `string` | - | Color of the button |
+| dark | `boolean` | **false** | Use the darkmode style |
+
+<Callout type={'info'}>
+  In addition to these props the component uses the default html `input` props (e.g. `checked`).
+</Callout>

@@ -1,0 +1,76 @@
+---
+title: Details
+description: Showcase and usage guide of the details component
+---
+
+import DefaultDetails, {DetailDivider, DetailsIcon, DetailsPos} from '@/components/examples/details';
+
+The details component is a UI element that allows users to expand and collapse sections of content vertically to show
+or hide detailed information.
+
+<DefaultDetails/>
+
+```tsx
+<Details summary={'Click to show details'}>
+  <p>Lorem ipsum...</p>
+</Details>
+```
+
+## Icon position
+
+The position of the icon can be set to `start` (default) or `end`.
+
+<DetailsPos/>
+
+```tsx
+<Details summary={'Click to show details'} iconPosition={'start'} name={'expand'}>
+  <p>Lorem ipsum...</p>
+</Details>
+
+<Details summary={'Click to show details'} iconPosition={'end'} name={'expand'}>
+  <p>Lorem ipsum...</p>
+</Details>
+```
+
+## Custom icon
+
+By default, Detailss will be rendered with a chevron icon. To customize the icon, use the `icon` prop.
+
+<DetailsIcon/>
+
+```tsx
+<Details summary={'Click to show details'} icon={<svg>...</svg>}>
+  <p>Lorem ipsum...</p>
+</Details>
+
+<Details summary={'Click to show details'} icon={<svg>...</svg>}>
+  <p>Lorem ipsum...</p>
+</Details>
+```
+
+## Divider
+
+Use the `divider` prop to add a divider between the summary and the content.
+
+<DetailDivider/>
+
+```tsx
+<Details summary={'Click to show details'} divider>
+  <p>Lorem ipsum...</p>
+</Details>
+```
+
+## Props
+
+| Name | Type | Default | Description |
+| --- | --- | --- | --- |
+| children | `node` | - | Content of the component |
+| dark | `boolean` | **false** | Use the darkmode style |
+| divider | `boolean` | **false** | Add a divider between summary and content |
+| summary | `string` | - | Summary text |
+| icon | `Node` | - | Use a custom expand/collapse icon |
+| iconPosition | `start` \| `end` | **start** | Set the position of the icon |
+
+<Callout type={'info'}>
+  In addition to these props the component uses the default html `details` props (e.g. `name`).
+</Callout>
