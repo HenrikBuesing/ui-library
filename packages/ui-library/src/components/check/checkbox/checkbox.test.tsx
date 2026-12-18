@@ -1,7 +1,7 @@
 import {fireEvent, render, screen} from '@testing-library/react';
 import {beforeEach, describe, expect, type Mock, test, vi} from 'vitest';
-import React, {useState} from 'react';
 import {Checkbox} from './checkbox';
+import {useState} from 'react';
 
 let fn: Mock<(...args: boolean[]) => void>;
 
@@ -53,6 +53,20 @@ describe('general', () => {
 
     expect(input?.disabled).toBeTruthy();
     expect(input?.checked).toBeFalsy();
+  });
+
+  test('should toggle with an explicit id and after removing it', () => {
+    const {container, rerender} = render(<Checkbox id={'form:choice'}/>);
+    const input = container.getElementsByTagName('input')[0];
+    const checkbox = container.getElementsByClassName('check box')[0];
+
+    fireEvent.click(checkbox);
+    expect(input.checked).toBe(true);
+
+    rerender(<Checkbox/>);
+    expect(input.id).toBeTruthy();
+    fireEvent.click(checkbox);
+    expect(input.checked).toBe(false);
   });
 
   test('should check checkbox', () => {

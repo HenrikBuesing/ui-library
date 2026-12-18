@@ -1,4 +1,4 @@
-import React, {type KeyboardEvent, useEffect, useId, useMemo, useRef, useState} from 'react';
+import {type KeyboardEvent, useEffect, useId, useMemo, useRef, useState} from 'react';
 import type {RenderItem, RenderOption, SelectProps} from './types';
 import global from '../common/styles/global.module.scss';
 import addAttribution from '@utils/addAttribution';

@@ -1,5 +1,5 @@
 import type {BaseProps, Status} from '../common/types';
-import type {ReactNode, RefObject} from 'react';
+import type {ReactNode, Ref, RefObject} from 'react';
 
 export const fadeDuration = 500;
 
@@ -31,6 +31,7 @@ export type ToastProps = BaseProps & {
   timeout: number | 'persistent';
   action?: ReactNode;
   dismissible?: boolean;
+  ref?: Ref<ToastRef> | undefined;
   variant?: Status | undefined;
 }
 

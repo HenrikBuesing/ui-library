@@ -1,7 +1,6 @@
 import {describe, expect, test, vi} from 'vitest';
 import {fireEvent, render} from '@testing-library/react';
 import {Pagination} from './pagination';
-import React from 'react';
 
 describe('general', () => {
   test('should render pagination component', () => {

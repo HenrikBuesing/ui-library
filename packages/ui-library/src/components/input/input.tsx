@@ -1,12 +1,11 @@
-import React, {cloneElement, forwardRef, isValidElement, type ReactElement} from 'react';
+import {cloneElement, isValidElement, type ReactElement, useId} from 'react';
 import type {InputProps, InternalDecoratorProps} from './types';
 import global from '../common/styles/global.module.scss';
 import {InputDecorator} from './inputDecorator';
-import {useStableId} from '@utils/getId';
 import Wrapper from './internal/wrapper';
 import styles from './input.module.scss';
 
-export const Input = forwardRef<HTMLInputElement, Omit<InputProps, 'placeholder' | 'ref'>>(function Input(props, ref) {
+export function Input(props: Omit<InputProps, 'placeholder'>) {
   const {
     children,
     dark,
@@ -14,17 +13,19 @@ export const Input = forwardRef<HTMLInputElement, Omit<InputProps, 'placeholder'
     helpText,
     id,
     label,
+    ref,
     required,
     variant,
     ...inputProps
   } = props;
 
+  const generatedId = useId();
+  const ID = id ?? generatedId;
+  const helpId = useId();
+
   if (children && (!isValidElement(children) || children.type !== InputDecorator)) {
     throw new Error(`<Input> received an invalid child. Expected <InputDecorator />, but got: ${isValidElement(children) ? String(children.type) : typeof children}.`);
   }
-
-  const ID = id ?? useStableId();
-  const helpId = useStableId();
 
   const decoratedChild = children ? cloneElement(children as ReactElement<InternalDecoratorProps>, { disabled: inputProps.disabled }) : null;
 
@@ -43,4 +44,4 @@ export const Input = forwardRef<HTMLInputElement, Omit<InputProps, 'placeholder'
       {decoratedChild}
     </Wrapper>
   );
-});
+}

@@ -1,7 +1,6 @@
 import type {Meta, StoryObj} from '@storybook/react-vite';
 import {fn} from 'storybook/test';
 import {Tag} from './tag';
-import React from 'react';
 
 const meta = {
   title: 'Data-Display/Tag',

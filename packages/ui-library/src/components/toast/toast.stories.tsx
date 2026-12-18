@@ -1,6 +1,5 @@
 import type {Meta, StoryObj} from '@storybook/react-vite';
 import {ToastProvider, useToastContext} from './toaster';
-import React from 'react';
 
 const meta = {
   title: 'Data-Display/Toaster',

@@ -1,6 +1,6 @@
 import {fireEvent, render} from '@testing-library/react';
 import {describe, expect, test} from 'vitest';
-import React, {useState} from 'react';
+import {useState} from 'react';
 import {Radio} from './radio';
 
 describe('general', () => {
@@ -44,6 +44,16 @@ describe('general', () => {
     expect(checkmark.style.backgroundColor).toEqual('');
   });
   
+  test('should select a radio with an explicit id after rerendering', () => {
+    const {container, rerender} = render(<Radio/>);
+    const input = container.getElementsByTagName('input')[0];
+
+    rerender(<Radio id={'form:choice'}/>);
+    expect(input.id).toBe('form:choice');
+    fireEvent.click(container.getElementsByClassName('check radio')[0]);
+    expect(input.checked).toBe(true);
+  });
+
   test('should check radio', () => {
     const {container} = render(<RadioSelect/>);
 

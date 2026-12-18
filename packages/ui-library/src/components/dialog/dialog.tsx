@@ -1,9 +1,9 @@
 import global from '../common/styles/global.module.scss';
 import {useScrollLock} from '@hooks/useScrollLock';
-import React, {useEffect, useRef} from 'react';
 import cls from '@utils/conditionalClass';
 import styles from './dialog.module.scss';
 import type {DialogProps} from './types';
+import {useEffect, useRef} from 'react';
 
 export function Dialog(props: DialogProps) {
   const {

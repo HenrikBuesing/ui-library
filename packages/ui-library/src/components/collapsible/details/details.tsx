@@ -3,7 +3,6 @@ import addAttribution from '@utils/addAttribution';
 import styles from '../collapsible.module.scss';
 import type {DetailsProps} from './types';
 import cls from '@utils/conditionalClass';
-import React from 'react';
 
 export function Details(props: DetailsProps) {
   const {

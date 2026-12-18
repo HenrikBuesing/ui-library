@@ -1,9 +1,8 @@
 import global from '../../common/styles/global.module.scss';
-import React, {type ChangeEvent} from 'react';
+import {type ChangeEvent, useId} from 'react';
 import type {CheckboxProps} from './types';
 import cls from '@utils/conditionalClass';
 import styles from '../check.module.scss';
-import {useStableId} from '@utils/getId';
 
 export function Checkbox(props: CheckboxProps) {
   const {
@@ -12,19 +11,20 @@ export function Checkbox(props: CheckboxProps) {
     color,
     dark,
     disabled,
+    id,
     onChange,
     ...other
   } = props;
 
-  const ID = other.id ?? useStableId();
+  const generatedId = useId();
+  const ID = id ?? generatedId;
 
   function handleChange(e: ChangeEvent<HTMLInputElement>) {
     if (!disabled && onChange) onChange(e);
   }
 
   function handleClick() {
-    const input: HTMLInputElement = document.querySelector(`#${ID}`)!;
-    input.click();
+    document.getElementById(ID)?.click();
   }
 
   return (

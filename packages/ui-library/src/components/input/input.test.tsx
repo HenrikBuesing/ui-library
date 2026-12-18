@@ -2,10 +2,31 @@ import {render, screen} from '@testing-library/react';
 import {InputDecorator} from './inputDecorator';
 import {describe, expect, test} from 'vitest';
 import {Textarea} from './textarea';
+import {createRef} from 'react';
 import {Input} from './input';
-import React from 'react';
 
 describe('input', () => {
+  test('should attach the ref to the native input', () => {
+    const ref = createRef<HTMLInputElement>();
+    const {unmount} = render(<Input label={'basic'} variant={'basic'} ref={ref}/>);
+
+    expect(ref.current).toBe(screen.getByRole('textbox'));
+
+    unmount();
+    expect(ref.current).toBeNull();
+  });
+
+  test('should restore the generated input id when an explicit id is removed', () => {
+    const {rerender} = render(<Input label={'Name'} variant={'basic'}/>);
+    const generatedId = screen.getByRole('textbox', {name: 'Name'}).id;
+
+    rerender(<Input label={'Name'} variant={'basic'} id={'custom-name'}/>);
+    expect(screen.getByRole('textbox', {name: 'Name'}).id).toBe('custom-name');
+
+    rerender(<Input label={'Name'} variant={'basic'}/>);
+    expect(screen.getByRole('textbox', {name: 'Name'}).id).toBe(generatedId);
+  });
+
   test('should render outlined input', () => {
     const {container} = render(<Input label={'outlined'} variant={'outlined'}/>);
 
@@ -133,6 +154,20 @@ describe('InputDecorator', () => {
 });
 
 describe('textarea', () => {
+  test('should keep the textarea labeled when its id and help text change', () => {
+    const {rerender} = render(<Textarea label={'Notes'} id={'custom-notes'}/>);
+
+    rerender(<Textarea label={'Notes'} helpText={'Optional notes'}/>);
+    const textarea = screen.getByRole('textbox', {name: 'Notes'});
+    const help = screen.getByText('Optional notes');
+    expect(textarea.id).toBeTruthy();
+    expect(textarea.getAttribute('aria-describedby')).toBe(help.id);
+
+    rerender(<Textarea label={'Notes'}/>);
+    expect(screen.getByRole('textbox', {name: 'Notes'})).toBe(textarea);
+    expect(textarea.hasAttribute('aria-describedby')).toBe(false);
+  });
+
   test('should render textarea', () => {
     const {container} = render(<Textarea label={'Test'}/>);
     

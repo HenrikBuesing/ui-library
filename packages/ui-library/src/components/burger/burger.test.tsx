@@ -1,7 +1,6 @@
 import {fireEvent, render, screen} from '@testing-library/react';
 import {describe, expect, test} from 'vitest';
 import {BurgerMenu} from './burger';
-import React from 'react';
 
 describe('general', () => {
   test('should render burger control button', () => {

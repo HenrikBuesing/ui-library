@@ -2,8 +2,8 @@ import {render, screen, fireEvent, within} from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import {describe, expect, test, vi} from 'vitest';
 import type {SelectProps} from './types';
-import React, {useState} from 'react';
 import {Select} from './select';
+import {useState} from 'react';
 
 const options: SelectProps['options'] = [
   {value: 'apple', label: 'Apple'},

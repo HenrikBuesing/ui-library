@@ -1,11 +1,11 @@
-import React, {useEffect, useRef, useImperativeHandle, forwardRef, type ForwardedRef} from 'react';
-import {fadeDuration, type ToastProps, type ToastRef} from './types';
+import {useEffect, useRef, useImperativeHandle} from 'react';
 import global from '../common/styles/global.module.scss';
+import {fadeDuration, type ToastProps} from './types';
 import addAttribution from '@utils/addAttribution';
 import cls from '@utils/conditionalClass';
 import styles from './toast.module.scss';
 
-function ToastComponent(props: ToastProps, ref: ForwardedRef<ToastRef>) {
+export function Toast(props: ToastProps) {
   const {
     action,
     closeCallback,
@@ -13,6 +13,7 @@ function ToastComponent(props: ToastProps, ref: ForwardedRef<ToastRef>) {
     dismissible,
     id,
     message,
+    ref,
     timeout,
     variant
   } = props;
@@ -69,5 +70,3 @@ function ToastComponent(props: ToastProps, ref: ForwardedRef<ToastRef>) {
     </div>
   );
 }
-
-export const Toast = forwardRef(ToastComponent);

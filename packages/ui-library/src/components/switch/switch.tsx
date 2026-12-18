@@ -1,4 +1,4 @@
-import React, {type ChangeEvent, type CSSProperties, useRef} from 'react';
+import {type ChangeEvent, type CSSProperties, useImperativeHandle, useRef} from 'react';
 import global from '../common/styles/global.module.scss';
 import {isStatus} from '@utils/checkTypes';
 import styles from './switch.module.scss';
@@ -11,6 +11,7 @@ export function Switch(props: SwitchProps) {
     dark = false,
     disabled,
     onChange,
+    ref,
     size = 'medium',
     ...other
   } = props;
@@ -20,6 +21,7 @@ export function Switch(props: SwitchProps) {
     '--uil-switch-color': color
   } as CSSProperties;
   const inputRef = useRef<HTMLInputElement>(null);
+  useImperativeHandle(ref, () => inputRef.current!, []);
 
   function handleChange(e: ChangeEvent<HTMLInputElement>) {
     if (!disabled) {

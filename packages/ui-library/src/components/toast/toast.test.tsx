@@ -1,8 +1,9 @@
-import {describe, expect, test} from "vitest";
-import {fireEvent, render, screen} from "@testing-library/react";
-import React, {act} from "react";
-import {Toast} from "./toast";
-import {ToastProvider, useToastContext} from "./toaster";
+import {fireEvent, render, screen} from '@testing-library/react';
+import {ToastProvider, useToastContext} from './toaster';
+import {fadeDuration, type ToastRef} from './types';
+import {describe, expect, test, vi} from 'vitest';
+import {act, createRef} from 'react';
+import {Toast} from './toast';
 
 describe('toaster', () => {
   test('should generate toaster', () => {
@@ -48,6 +49,24 @@ describe('toaster', () => {
 });
 
 describe('toast', () => {
+  test('should expose close through the ref', () => {
+    vi.useFakeTimers();
+    try {
+      const ref = createRef<ToastRef>();
+      const closeCallback = vi.fn();
+      render(<Toast timeout={'persistent'} id={'toast-test'} message={'testing'} closeCallback={closeCallback} ref={ref}/>);
+
+      expect(ref.current).not.toBeNull();
+      act(() => {
+        ref.current?.close();
+        vi.advanceTimersByTime(fadeDuration);
+      });
+      expect(closeCallback).toHaveBeenCalledTimes(1);
+    } finally {
+      vi.useRealTimers();
+    }
+  });
+
   test('should render toast', () => {
     const {container} = render(<Toast timeout={'persistent'} id={'toast-test'} message={'testing'} closeCallback={() => {}}/>);
     

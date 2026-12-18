@@ -1,7 +1,6 @@
 import {describe, expect, test} from 'vitest';
 import {render} from '@testing-library/react';
 import {Details} from './details';
-import React from 'react';
 
 describe('details', () => {
   test('should render details', () => {

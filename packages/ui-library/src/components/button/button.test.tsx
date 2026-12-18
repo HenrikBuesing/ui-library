@@ -1,6 +1,6 @@
 import {fireEvent, render, screen} from '@testing-library/react';
 import {describe, expect, test} from 'vitest';
-import React, {useState} from 'react';
+import {createRef, useState} from 'react';
 import {Button} from './button';
 
 describe('general', () => {
@@ -26,6 +26,25 @@ describe('general', () => {
 
     expect(button).toBeDefined();
     expect(button.getAttribute('href')).toEqual('/test');
+  });
+
+  test('should attach each ref to the rendered element', () => {
+    const buttonRef = createRef<HTMLButtonElement>();
+    const linkRef = createRef<HTMLAnchorElement>();
+    const {unmount} = render(
+      <>
+        <Button variant={'text'} ref={buttonRef}>Button</Button>
+        <Button variant={'text'} href={''} ref={linkRef}>Link</Button>
+      </>
+    );
+
+    expect(buttonRef.current).toBe(screen.getByRole('button'));
+    expect(linkRef.current).toBe(screen.getByText('Link', {selector: 'a'}));
+    expect(linkRef.current?.getAttribute('href')).toBe('');
+
+    unmount();
+    expect(buttonRef.current).toBeNull();
+    expect(linkRef.current).toBeNull();
   });
 
   test('should render small button', () => {

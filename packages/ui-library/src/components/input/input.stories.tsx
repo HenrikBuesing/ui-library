@@ -2,7 +2,6 @@ import type {Meta, StoryObj} from '@storybook/react-vite';
 import {InputDecorator} from './inputDecorator';
 import {fn} from 'storybook/test';
 import {Input} from './input';
-import React from 'react';
 
 const meta = {
   title: 'Inputs/Input',

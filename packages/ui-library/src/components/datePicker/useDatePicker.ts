@@ -1,7 +1,6 @@
+import {type KeyboardEvent as ReactKeyboardEvent, useEffect, useId, useMemo, useRef, useState} from 'react';
 import {getCalendarDays, getWeekdayLabels, isSameDay} from './util';
-import React, {useEffect, useMemo, useRef, useState} from 'react';
 import type {DatePickerProps} from './types';
-import {useStableId} from '@utils/getId';
 
 export function useDatePicker(props: DatePickerProps) {
   const {
@@ -33,14 +32,14 @@ export function useDatePicker(props: DatePickerProps) {
   const year = view.getFullYear();
   const month = view.getMonth();
 
-  const ID = useStableId();
+  const ID = useId();
   const days = useMemo(() => getCalendarDays(year, month, weekStart, isDayDisabled), [year, month, weekStart]);
   const weeks = Array.from({length: days.length / 7}, (_, i) => days.slice(i * 7, i * 7 + 7));
   const weekdays = useMemo(() => getWeekdayLabels(locale, weekStart), [locale, weekStart]);
   const [focusedDate, setFocusedDate] = useState(value ?? days[0].date);
 
   const ref = useRef<HTMLDivElement>(null);
-  const dayRefs = useRef<Record<string, HTMLButtonElement | null>>({});
+  const dayRefs = useRef<Partial<Record<string, HTMLButtonElement>>>({});
   const prevRef = useRef<HTMLButtonElement>(null);
   const nextRef = useRef<HTMLButtonElement>(null);
   const isNextDisabled = max ? new Date(year, month + 1, 1) > new Date(max.getFullYear(), max.getMonth(), 1) : false;
@@ -65,7 +64,7 @@ export function useDatePicker(props: DatePickerProps) {
     return false;
   }
 
-  function handleKeyDown(e: React.KeyboardEvent) {
+  function handleKeyDown(e: ReactKeyboardEvent) {
     if (e.key === 'Tab') {
       const focusable = [
         prevRef.current,

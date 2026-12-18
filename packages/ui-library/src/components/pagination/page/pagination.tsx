@@ -2,8 +2,8 @@ import global from '../../common/styles/global.module.scss';
 import addAttribution from '@utils/addAttribution';
 import pagination from '../pagination.module.scss';
 import styles from './pagePagination.module.scss';
-import React, {useEffect, useState} from 'react';
 import type {PaginationProps} from './types';
+import {useEffect, useState} from 'react';
 import cls from '@utils/conditionalClass';
 
 export function Pagination(props: PaginationProps) {

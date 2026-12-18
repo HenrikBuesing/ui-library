@@ -1,5 +1,5 @@
 import {fadeDuration, type InternalToast, type ToasterContext, type ToasterProps, type ToastOptions, type ToastProps, type ToastRef} from './types';
-import React, {createContext, createRef, useContext, useRef, useState} from 'react';
+import {createContext, createRef, useContext, useRef, useState} from 'react';
 import cls from '@utils/conditionalClass';
 import styles from './toast.module.scss';
 import generateKey from '@utils/getId';
@@ -101,7 +101,7 @@ export function ToastProvider(props: ToasterProps) {
   }
 
   return (
-    <ToasterContext.Provider value={{queueToast, closeToast}}>
+    <ToasterContext value={{queueToast, closeToast}}>
       {children}
 
       <div className={cls([styles.toaster, setAlignment()])}>
@@ -109,7 +109,7 @@ export function ToastProvider(props: ToasterProps) {
           <Toast {...toast.props} ref={toast.ref} key={toast.id}/>
         )}
       </div>
-    </ToasterContext.Provider>
+    </ToasterContext>
   );
 }
 

@@ -4,7 +4,6 @@ import {DialogContent} from './dialogContent';
 import {render} from '@testing-library/react';
 import {DialogTitle} from './dialogTitle';
 import {Dialog} from './dialog';
-import React from 'react';
 
 // currently native html dialog elements are not supported in jsdom.
 // this is a workaround to test the dialog component

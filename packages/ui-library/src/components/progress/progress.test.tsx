@@ -2,7 +2,6 @@ import {CircularProgress} from './circularProgress';
 import {LinearProgress} from './linearProgress';
 import {describe, expect, test} from 'vitest';
 import {render} from '@testing-library/react';
-import React from 'react';
 
 describe('circularProgress', () => {
   test('should render indeterminate progress', () => {

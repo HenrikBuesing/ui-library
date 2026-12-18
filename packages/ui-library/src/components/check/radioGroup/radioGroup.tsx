@@ -1,7 +1,7 @@
-import React, {type ChangeEvent} from 'react';
 import type {RadioGroupProps} from './types';
 import cls from '@utils/conditionalClass';
 import styles from '../check.module.scss';
+import {type ChangeEvent} from 'react';
 import {Radio} from '../radio';
 
 export function RadioGroup(props: RadioGroupProps) {
