@@ -1,5 +1,5 @@
+import {fireEvent, render, screen} from '@testing-library/react';
 import {describe, expect, test, vi} from 'vitest';
-import {fireEvent, render} from '@testing-library/react';
 import {Pagination} from './pagination';
 
 describe('general', () => {
@@ -33,16 +33,33 @@ describe('general', () => {
     expect(dots.length).toEqual(2);
   });
 
-  test('should render pagination with onChange handler', () => {
-    const fn = vi.fn();
-    
-    const {container} = render(<Pagination pages={3} onChange={fn}/>);
-    const pagination = container.getElementsByClassName('pagination')[0];
-    const last = pagination.lastChild as HTMLLIElement
-    
-    fireEvent.click(last.lastChild as HTMLButtonElement);
-    
-    expect(fn).toHaveBeenCalled();
+  test('reports the page selected by each navigation control', () => {
+    const onChange = vi.fn();
+    render(<Pagination pages={4} onChange={onChange}/>);
+
+    fireEvent.click(screen.getByRole('button', {name: 'Go to next page'}));
+    fireEvent.click(screen.getByRole('button', {name: 'Go to last page'}));
+    fireEvent.click(screen.getByRole('button', {name: 'Go to previous page'}));
+    fireEvent.click(screen.getByRole('button', {name: 'Go to first page'}));
+    fireEvent.click(screen.getByRole('button', {name: 'Go to page 3'}));
+
+    expect(onChange.mock.calls).toEqual([[2], [4], [3], [1], [3]]);
+  });
+
+  test('updates disabled controls when the active page prop moves between boundaries', () => {
+    const onChange = vi.fn();
+    const {rerender} = render(<Pagination pages={4} activePage={1} onChange={onChange}/>);
+    const first = screen.getByRole<HTMLButtonElement>('button', {name: 'Go to first page'});
+    const previous = screen.getByRole<HTMLButtonElement>('button', {name: 'Go to previous page'});
+    const next = screen.getByRole<HTMLButtonElement>('button', {name: 'Go to next page'});
+    const last = screen.getByRole<HTMLButtonElement>('button', {name: 'Go to last page'});
+
+    expect([first.disabled, previous.disabled, next.disabled, last.disabled]).toEqual([true, true, false, false]);
+
+    rerender(<Pagination pages={4} activePage={4} onChange={onChange}/>);
+
+    expect([first.disabled, previous.disabled, next.disabled, last.disabled]).toEqual([false, false, true, true]);
+    expect(onChange).not.toHaveBeenCalled();
   });
   
   test('should throw error invalid boundary', () => {

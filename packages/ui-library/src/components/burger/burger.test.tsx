@@ -1,6 +1,6 @@
-import {fireEvent, render, screen} from '@testing-library/react';
+import {fireEvent, render, screen, within} from '@testing-library/react';
+import {BurgerMenu, MenuHeader, MenuItem} from './index';
 import {describe, expect, test} from 'vitest';
-import {BurgerMenu} from './burger';
 
 describe('general', () => {
   test('should render burger control button', () => {
@@ -57,7 +57,7 @@ describe('general', () => {
     fireEvent.click(openButton);
 
     const blur = container.querySelector('[class*="blur"]');
-    expect(blur).toBeDefined();
+    expect(blur).not.toBeNull();
   });
 
   test('should close when clicking blur background', () => {
@@ -92,6 +92,23 @@ describe('general', () => {
 
     const menuWrapper = document.querySelector('[class*="menuWrapper"]');
     expect(menuWrapper?.className).not.toMatch(/\btransform\b/);
+  });
+
+  test('renders menu header and item content alongside a custom footer', () => {
+    render(
+      <BurgerMenu alignment={'left'} openIcon={'Open menu'} closeIcon={'Close menu'} footer={<a href={'/help'}>Help</a>}>
+        <MenuHeader><h2>Account</h2></MenuHeader>
+        <MenuItem><a href={'/settings'}>Settings</a></MenuItem>
+      </BurgerMenu>
+    );
+
+    fireEvent.click(screen.getByRole('button', {name: 'Open menu'}));
+    const navigation = within(screen.getByRole('navigation'));
+
+    expect(navigation.getByRole('heading', {name: 'Account'})).toBeTruthy();
+    expect(navigation.getByRole('link', {name: 'Settings'}).getAttribute('href')).toBe('/settings');
+    expect(screen.getByRole('link', {name: 'Help'}).getAttribute('href')).toBe('/help');
+    expect(screen.getByRole('button', {name: 'Close menu'})).toBeTruthy();
   });
 
   test('should apply left alignment class', () => {

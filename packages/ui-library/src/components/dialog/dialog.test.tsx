@@ -1,7 +1,7 @@
-import {afterEach, beforeAll, describe, expect, test, vi} from 'vitest';
+import {afterAll, beforeAll, describe, expect, test, vi} from 'vitest';
+import {fireEvent, render, screen} from '@testing-library/react';
 import {DialogControls} from './dialogControls';
 import {DialogContent} from './dialogContent';
-import {render} from '@testing-library/react';
 import {DialogTitle} from './dialogTitle';
 import {Dialog} from './dialog';
 
@@ -9,30 +9,61 @@ import {Dialog} from './dialog';
 // this is a workaround to test the dialog component
 // open issue: https://github.com/jsdom/jsdom/issues/3294
 beforeAll(() => {
-  HTMLDialogElement.prototype.show = vi.fn();
-  HTMLDialogElement.prototype.showModal = vi.fn();
-  HTMLDialogElement.prototype.close = vi.fn();
+  HTMLDialogElement.prototype.showModal = function () {this.open = true};
+  HTMLDialogElement.prototype.close = function () {this.open = false};
+  vi.spyOn(window, 'scrollTo').mockImplementation(() => {});
 });
 
+afterAll(() => {vi.restoreAllMocks()});
+
 describe('dialog', () => {
-  afterEach(() => {
-    document.body.style = '';
-  });
-  
-  test('should render dialog', () => {
-    const {container} = render(<Dialog open={true} disableEscapeKey><div>test content</div></Dialog>);
+  test('opens and closes with the open prop and releases the scroll lock', () => {
+    const {rerender} = render(<Dialog open={false} disableEscapeKey>Dialog content</Dialog>);
+    const dialog = screen.getByRole<HTMLDialogElement>('dialog', {hidden: true});
 
-    const dialog = container.getElementsByClassName('dialog')[0];
-    expect(dialog).toBeDefined();
+    expect(dialog.open).toBe(false);
 
+    rerender(<Dialog open={true} disableEscapeKey>Dialog content</Dialog>);
+    expect(screen.getByRole('dialog')).toBe(dialog);
+    expect(dialog.open).toBe(true);
     expect(document.body.style.position).toEqual('fixed');
+
+    rerender(<Dialog open={false} disableEscapeKey>Dialog content</Dialog>);
+    expect(dialog.open).toBe(false);
+    expect(screen.queryByRole('dialog')).toBeNull();
+    expect(document.body.style.position).toBe('');
   });
 
-  test('should not render dialog', () => {
-    render(<Dialog open={false} disableEscapeKey><div>test content</div></Dialog>);
+  test('prevents the default Escape action when disableEscapeKey is set', () => {
+    render(<Dialog open={true} disableEscapeKey><button type={'button'}>Inside</button></Dialog>);
+    const button = screen.getByRole('button', {name: 'Inside'});
 
-    const dialog = document.body.getElementsByClassName('dialog')[0] as HTMLDialogElement;
-    expect(dialog.open).toEqual(false);
+    expect(fireEvent.keyDown(button, {key: 'Escape'})).toBe(false);
+    expect(fireEvent.keyDown(button, {key: 'Enter'})).toBe(true);
+  });
+
+  test('allows Escape and forwards the native cancel event to onCancel', () => {
+    const onCancel = vi.fn();
+    render(<Dialog open={true} onCancel={onCancel}>Dialog content</Dialog>);
+    const dialog = screen.getByRole('dialog');
+
+    expect(fireEvent.keyDown(dialog, {key: 'Escape'})).toBe(true);
+    fireEvent(dialog, new Event('cancel', {cancelable: true}));
+
+    expect(onCancel).toHaveBeenCalledTimes(1);
+  });
+
+  test('calls onClickBackdrop only for a press directly on the dialog', () => {
+    const onClickBackdrop = vi.fn();
+    render(<Dialog open={true} disableEscapeKey onClickBackdrop={onClickBackdrop}>
+      <button type={'button'}>Inside</button>
+    </Dialog>);
+
+    fireEvent.mouseDown(screen.getByRole('button', {name: 'Inside'}));
+    expect(onClickBackdrop).not.toHaveBeenCalled();
+
+    fireEvent.mouseDown(screen.getByRole('dialog'));
+    expect(onClickBackdrop).toHaveBeenCalledTimes(1);
   });
 
   test('should render dialog with aria attributes', () => {
