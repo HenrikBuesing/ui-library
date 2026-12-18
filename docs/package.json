@@ -1,22 +1,26 @@
 {
   "name": "docs",
   "private": true,
-  "type": "module",
   "scripts": {
-    "lint": "eslint .",
-    "dev": "next dev",
     "build": "next build",
+    "dev": "next dev",
     "start": "next start",
+    "types:check": "next typegen && tsc --noEmit",
+    "lint": "eslint",
     "clear": "npx rimraf .next"
   },
   "dependencies": {
     "@hbuesing/ui-library": "*",
-    "next": "^16.3.5",
-    "nextra": "^4.6.1",
-    "nextra-theme-docs": "^4.6.1"
+    "fumadocs-core": "^17.0.2",
+    "fumadocs-mdx": "^16.1.5",
+    "fumadocs-ui": "^17.0.2",
+    "next": "^16.5.3"
   },
   "devDependencies": {
-    "@next/eslint-plugin-next": "^16.3.5",
-    "eslint-config-next": "^16.3.5"
+    "@tailwindcss/postcss": "^4.3.5",
+    "@types/mdx": "^2.0.14",
+    "postcss": "^8.5.35",
+    "tailwindcss": "^4.3.5",
+    "eslint-config-next": "^16.5.3"
   }
 }

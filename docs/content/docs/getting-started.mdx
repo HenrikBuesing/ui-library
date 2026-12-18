@@ -1,0 +1,36 @@
+---
+title: Getting Started
+description: Install UI Library and use your first component.
+---
+
+## Installation
+
+```sh
+npm install @hbuesing/ui-library
+```
+
+UI Library requires React 19 and React DOM 19 as peer dependencies. If your app needs them, install them with:
+
+```sh
+npm install react@19 react-dom@19
+```
+
+## Import the stylesheet
+
+Import the stylesheet once in your app's root layout or entry point.
+
+```tsx
+import '@hbuesing/ui-library/index.css';
+```
+
+## Use a component
+
+```tsx
+import { Button } from '@hbuesing/ui-library';
+
+export function Showcase() {
+  return <Button variant="text">Text Button</Button>;
+}
+```
+
+See the [Components](./components/index.mdx) for live examples and props.
