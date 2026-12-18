@@ -16,6 +16,12 @@ export type ToasterContext = {
   closeToast: (id?: string) => void;
 }
 
+export type ToastQueue = {
+  limit: number;
+  pending: InternalToast[];
+  visible: InternalToast[];
+}
+
 export type ToastOptions = BaseProps & {
   action?: ReactNode;
   closeCallback?: () => void;

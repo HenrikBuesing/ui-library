@@ -1,5 +1,5 @@
-import {fadeDuration, type InternalToast, type ToasterContext, type ToasterProps, type ToastOptions, type ToastProps, type ToastRef} from './types';
-import {createContext, createRef, useContext, useRef, useState} from 'react';
+import {type InternalToast, type ToasterContext, type ToasterProps, type ToastOptions, type ToastProps, type ToastQueue, type ToastRef} from './types';
+import {createContext, createRef, useContext, useEffect, useState} from 'react';
 import cls from '@utils/conditionalClass';
 import styles from './toast.module.scss';
 import generateKey from '@utils/getId';
@@ -22,35 +22,27 @@ export function ToastProvider(props: ToasterProps) {
     timeout = 5000,
   } = props;
 
-  const [toasts, setToasts] = useState<InternalToast[]>([]);
-  const pendingToasts = useRef<InternalToast[]>([]);
+  const toastLimit = Math.max(1, Math.floor(limit) || 1);
+  const [queue, setQueue] = useState<ToastQueue>({visible: [], pending: [], limit: toastLimit});
+
+  function fillAvailableSlots(visible: InternalToast[], pending: InternalToast[], limit: number): ToastQueue {
+    const availableSlots = Math.max(0, limit - visible.length);
+
+    return {
+      visible: [...visible, ...pending.slice(0, availableSlots)],
+      pending: pending.slice(availableSlots),
+      limit,
+    };
+  }
 
   function queueToast(message: string, opt?: ToastOptions) {
     const toast = createToast(message, opt);
-    const total = toasts.length + pendingToasts.current.length;
-
-    pendingToasts.current.push(toast);
-
-    if (total >= limit) {
-      for (let i = 0; i < (total - limit) + 1; i++) {
-        closeToast(toasts[i].id);
-      }
-
-      setTimeout(() => {
-        addToast(toast);
-      }, fadeDuration);
-    } else {
-      addToast(toast);
-    }
+    setQueue(current => {
+      const pending = [...current.pending, toast].slice(-toastLimit);
+      return fillAvailableSlots(current.visible, pending, toastLimit);
+    });
 
     return toast.id;
-  }
-
-  function addToast(toast: InternalToast) {
-    setToasts(prev => {
-      pendingToasts.current = pendingToasts.current.filter(t => t !== toast);
-      return [...prev, toast];
-    });
   }
 
   function createToast(message: string, opt?: ToastOptions): InternalToast {
@@ -73,21 +65,21 @@ export function ToastProvider(props: ToasterProps) {
 
   function closeToast(id?: string) {
     // if no id is provided, close all toasts
-    if (!id) return toasts.forEach(toast => {
+    if (!id) return queue.visible.forEach(toast => {
       toast.ref.current?.close();
     });
 
-    const toast = toasts.find(toast => toast.id === id);
+    const toast = queue.visible.find(toast => toast.id === id);
 
     toast?.ref.current?.close();
   }
 
-  function removeToast(id: string) {
-    setToasts(prev => prev.filter(toast => toast.id !== id));
-  }
-
   function onToastClosed(id: string, callback?: () => void) {
-    removeToast(id);
+    setQueue(current => fillAvailableSlots(
+      current.visible.filter(toast => toast.id !== id),
+      current.pending,
+      current.limit
+    ));
     callback?.();
   }
 
@@ -100,12 +92,21 @@ export function ToastProvider(props: ToasterProps) {
     ];
   }
 
+  useEffect(() => {
+    const overflow = queue.visible.length + queue.pending.length - queue.limit;
+    if (overflow <= 0) return;
+
+    for (const toast of queue.visible.slice(0, overflow)) {
+      toast.ref.current?.close();
+    }
+  }, [queue]);
+
   return (
     <ToasterContext value={{queueToast, closeToast}}>
       {children}
 
       <div className={cls([styles.toaster, setAlignment()])}>
-        {toasts.map((toast) =>
+        {queue.visible.map((toast) =>
           <Toast {...toast.props} ref={toast.ref} key={toast.id}/>
         )}
       </div>
