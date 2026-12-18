@@ -5,7 +5,6 @@ import {useDatePicker} from './useDatePicker';
 import styles from './datePicker.module.scss';
 import CalendarPopup from './calendarPopup';
 import cls from '@utils/conditionalClass';
-import React from 'react';
 
 export function DatePicker(props: DatePickerProps) {
   const {

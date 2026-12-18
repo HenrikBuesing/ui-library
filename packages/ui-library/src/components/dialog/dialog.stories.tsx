@@ -3,7 +3,6 @@ import {DialogControls} from './dialogControls';
 import {DialogContent} from './dialogContent';
 import {DialogTitle} from './dialogTitle';
 import {Dialog} from './dialog';
-import React from 'react';
 
 const meta = {
   title: 'Feedback/Dialog',

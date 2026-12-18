@@ -1,12 +1,12 @@
 import {useContrastColor} from '@hooks/useContrastColor';
 import global from '../common/styles/global.module.scss';
-import React, {type CSSProperties} from 'react';
 import getFontsize from '@utils/getFontsize';
 import {hexToRgb} from '@utils/colorConvert';
 import {isStatus} from '@utils/checkTypes';
 import styles from './button.module.scss';
 import cls from '@utils/conditionalClass';
 import type {ButtonProps} from './types';
+import {type CSSProperties} from 'react';
 
 export function Button(props: ButtonProps) {
   const {
@@ -15,6 +15,7 @@ export function Button(props: ButtonProps) {
     dark = false,
     disabled = false,
     href,
+    ref,
     rounded = false,
     size = 'medium',
     target,
@@ -44,9 +45,10 @@ export function Button(props: ButtonProps) {
     } as CSSProperties;
   }
   
-  if (href || href === '') {
+  if (typeof href === 'string') {
     return (
       <a
+        ref={ref}
         href={href}
         target={target}
         id={buttonProps.id}
@@ -61,6 +63,7 @@ export function Button(props: ButtonProps) {
 
   return (
     <button
+      ref={ref}
       style={style}
       className={className}
       type={buttonProps.type ?? 'button'}

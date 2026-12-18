@@ -1,7 +1,6 @@
 import {describe, expect, test, vi} from 'vitest';
 import {render} from '@testing-library/react';
 import {Breadcrumbs} from './breadcrumbs';
-import React from 'react';
 
 describe('general', () => {
   test('should render breadcrumbs', () => {

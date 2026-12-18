@@ -1,7 +1,7 @@
 import styles from '../collapsible.module.scss';
 import type {AccordionProps} from './types';
-import React, {isValidElement} from 'react';
 import cls from '@utils/conditionalClass';
+import {isValidElement} from 'react';
 import {Details} from '../details';
 
 export function Accordion(props: AccordionProps) {

@@ -1,7 +1,8 @@
-import {fireEvent, render} from '@testing-library/react';
+import {act, fireEvent, render, renderHook} from '@testing-library/react';
 import {describe, expect, test, vi} from 'vitest';
+import {useDatePicker} from './useDatePicker';
+import CalendarPopup from './calendarPopup';
 import {DatePicker} from './datePicker';
-import React from 'react';
 
 describe('rendering', () => {
   test('should render date picker', () => {
@@ -120,6 +121,29 @@ describe('rendering', () => {
 });
 
 describe('calendar interactions', () => {
+  test('should remove day refs when a month changes and the calendar unmounts', () => {
+    const january = new Date(2025, 0, 15);
+    const february = new Date(2025, 1, 15);
+    const onChange = vi.fn();
+    const {result} = renderHook(() => useDatePicker({placeholder: 'Select date', value: january, onChange}));
+    const ariaLabels = {calendar: 'Date picker', next: 'Next month', previous: 'Previous month'};
+    const renderCalendar = () => (
+      <CalendarPopup {...result.current} ariaLabels={ariaLabels} value={january} locale={'en-US'} handleDateChange={onChange}/>
+    );
+    const {rerender, unmount} = render(renderCalendar());
+    const dayRefs = result.current.dayRefs.current;
+
+    expect(dayRefs[january.toDateString()]).toBeInstanceOf(HTMLButtonElement);
+
+    act(() => result.current.changeMonth(1));
+    rerender(renderCalendar());
+    expect(dayRefs).not.toHaveProperty(january.toDateString());
+    expect(dayRefs[february.toDateString()]).toBeInstanceOf(HTMLButtonElement);
+
+    unmount();
+    expect(dayRefs).toEqual({});
+  });
+
   test('should open calendar on click', () => {
     const {container} = render(
       <DatePicker

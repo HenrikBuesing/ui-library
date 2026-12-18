@@ -1,7 +1,6 @@
 import {fireEvent, render} from '@testing-library/react';
 import {TablePagination} from './tablePagination';
 import {describe, expect, test, vi} from 'vitest';
-import React from 'react';
 
 describe('general', () => {
   const entries = 50;

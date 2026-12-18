@@ -44,7 +44,7 @@ export type DatePickerPopupProps = {
   isNextDisabled: boolean;
   isSameDay: (a: Date | null, b: Date | null) => boolean;
   isPrevDisabled: boolean;
-  dayRefs: RefObject<Record<string, HTMLButtonElement | null>>;
+  dayRefs: RefObject<Partial<Record<string, HTMLButtonElement>>>;
   focusedDate: Date | null;
   handleDateChange: (date: Date) => void;
   handleKeyDown: (e: KeyboardEvent) => void;

@@ -1,4 +1,4 @@
-import React, {Children, type ReactNode, useState} from 'react';
+import {Children, type ReactNode, useState} from 'react';
 import global from '../common/styles/global.module.scss';
 import styles from './breadcrumbs.module.scss';
 import type {BreadcrumbsType} from './types';

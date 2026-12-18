@@ -1,7 +1,7 @@
 import {fireEvent, render} from '@testing-library/react';
 import {describe, expect, test, vi} from 'vitest';
+import {createRef} from 'react';
 import {Switch} from './switch';
-import React from 'react';
 
 describe('general', () => {
   test('should render switch', () => {
@@ -32,6 +32,35 @@ describe('general', () => {
     expect(switcher.getAttribute('style')).toEqual('--uil-switch-color: red;');
   });
   
+  test('should toggle the switch and expose the input through an object ref', () => {
+    const ref = createRef<HTMLInputElement>();
+    const onChange = vi.fn();
+    const {container, unmount} = render(<Switch ref={ref} onChange={onChange}/>);
+    const input = container.getElementsByTagName('input')[0];
+    const thumb = container.getElementsByClassName('thumbWrapper')[0];
+
+    expect(ref.current).toBe(input);
+
+    fireEvent.click(thumb);
+    expect(input.checked).toBe(true);
+    expect(onChange).toHaveBeenCalledTimes(1);
+
+    unmount();
+    expect(ref.current).toBeNull();
+  });
+
+  test('should run the caller ref cleanup on unmount', () => {
+    const cleanup = vi.fn();
+    const ref = vi.fn<(input: HTMLInputElement | null) => () => void>(() => cleanup);
+    const {container, unmount} = render(<Switch ref={ref}/>);
+
+    expect(ref).toHaveBeenCalledWith(container.getElementsByTagName('input')[0]);
+
+    unmount();
+    expect(cleanup).toHaveBeenCalledTimes(1);
+    expect(ref).toHaveBeenCalledTimes(1);
+  });
+
   test('should check switch', () => {
     const fn = vi.fn();
     const {container} = render(<Switch onChange={fn}/>);

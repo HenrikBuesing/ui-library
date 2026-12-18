@@ -2,7 +2,6 @@ import global from '../../common/styles/global.module.scss';
 import type {WrapperProps} from './types';
 import cls from '@utils/conditionalClass';
 import styles from '../input.module.scss';
-import React from 'react';
 
 // Wrapper component for input & textarea
 export default function Wrapper(props: WrapperProps) {

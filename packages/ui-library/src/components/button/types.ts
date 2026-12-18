@@ -1,7 +1,7 @@
 import type {BaseComponentProps, Size, Status} from '../common/types';
-import type {HTMLAttributeAnchorTarget, ReactNode} from 'react';
+import type {HTMLAttributeAnchorTarget, ReactNode, Ref} from 'react';
 
-export type ButtonProps = BaseComponentProps<'button'> & {
+export type ButtonProps = Omit<BaseComponentProps<'button'>, 'ref'> & {
   children: ReactNode;
   variant: 'filled' | 'outlined' | 'text';
   color?: `#${string}` | Status;
@@ -10,7 +10,9 @@ export type ButtonProps = BaseComponentProps<'button'> & {
 } & ({
   href: string;
   target?: HTMLAttributeAnchorTarget;
+  ref?: Ref<HTMLAnchorElement> | undefined;
 } | {
   href?: never;
   target?: never;
+  ref?: Ref<HTMLButtonElement> | undefined;
 });

@@ -1,11 +1,10 @@
 import global from '../../common/styles/global.module.scss';
-import React, {type ChangeEvent, useState} from 'react';
+import {type ChangeEvent, useId, useState} from 'react';
 import addAttribution from '@utils/addAttribution';
 import pagination from '../pagination.module.scss';
 import styles from './tablePagination.module.scss';
 import type {TablePaginationProps} from './types';
 import cls from '@utils/conditionalClass';
-import {useStableId} from '@utils/getId';
 
 export function TablePagination(props: TablePaginationProps) {
   const {
@@ -22,7 +21,7 @@ export function TablePagination(props: TablePaginationProps) {
     rows = [10, 25, 50, 100]
   } = props;
 
-  const id = useStableId();
+  const id = useId();
   
   const [count, setCount] = useState(rows[0]);
   const pages = Math.ceil(entries / count);

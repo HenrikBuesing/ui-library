@@ -1,10 +1,10 @@
 import {useContrastColor} from '@hooks/useContrastColor';
 import global from '../common/styles/global.module.scss';
-import React, {type CSSProperties} from 'react';
 import type {DialogTitleProps} from './types';
 import {isStatus} from '@utils/checkTypes';
 import styles from './dialog.module.scss';
 import cls from '@utils/conditionalClass';
+import {type CSSProperties} from 'react';
 
 export function DialogTitle(props: DialogTitleProps) {
   const {

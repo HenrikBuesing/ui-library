@@ -2,7 +2,6 @@ import addAttribution from '@utils/addAttribution';
 import type {DatePickerPopupProps} from './types';
 import styles from './datePicker.module.scss';
 import cls from '@utils/conditionalClass';
-import React from 'react';
 
 export default function CalendarPopup(props: DatePickerPopupProps) {
   return (
@@ -48,7 +47,15 @@ export default function CalendarPopup(props: DatePickerPopupProps) {
                   disabled={day.disabled}
                   aria-current={props.isSameDay(props.value, day.date) ? 'date' : undefined}
                   tabIndex={props.isSameDay(props.focusedDate, day.date) ? 0 : -1}
-                  ref={el => {props.dayRefs.current[`${day.date.toDateString()}`] = el}}
+                  ref={button => {
+                    if (!button) return;
+                    const key = day.date.toDateString();
+                    const dayRefs = props.dayRefs.current;
+                    dayRefs[key] = button;
+                    return () => {
+                      delete dayRefs[key];
+                    };
+                  }}
                 >
                   {day.date.getDate()}
                 </button>

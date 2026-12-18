@@ -2,7 +2,7 @@ import type {InputDecoratorProps, InternalDecoratorProps} from './types';
 import global from '../common/styles/global.module.scss';
 import cls from '@utils/conditionalClass';
 import style from './input.module.scss';
-import React, {type FC} from 'react';
+import {type FC} from 'react';
 
 function InputDecoratorInternal(props: InternalDecoratorProps) {
   const {

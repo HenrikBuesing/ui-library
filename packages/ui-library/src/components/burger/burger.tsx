@@ -4,7 +4,7 @@ import {useScrollLock} from '@hooks/useScrollLock';
 import type {BurgerMenuProps} from './types';
 import styles from './burger.module.scss';
 import cls from '@utils/conditionalClass';
-import React, {useState} from 'react';
+import {useState} from 'react';
 
 export function BurgerMenu(props: BurgerMenuProps) {
   const {

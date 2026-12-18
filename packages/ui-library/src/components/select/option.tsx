@@ -1,7 +1,6 @@
 import cls from '@utils/conditionalClass';
 import styles from './select.module.scss';
 import type {OptionProps} from './types';
-import React from 'react';
 
 export function Option(props: OptionProps) {
   const {

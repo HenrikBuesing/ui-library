@@ -1,5 +1,5 @@
 import type {BaseProps, Status} from '../common/types';
-import type {ReactNode, RefObject} from 'react';
+import type {ReactNode, Ref, RefObject} from 'react';
 
 export const fadeDuration = 500;
 
@@ -14,6 +14,12 @@ export type ToasterProps = BaseProps & {
 export type ToasterContext = {
   queueToast: (message: string, options?: ToastOptions) => string;
   closeToast: (id?: string) => void;
+}
+
+export type ToastQueue = {
+  limit: number;
+  pending: InternalToast[];
+  visible: InternalToast[];
 }
 
 export type ToastOptions = BaseProps & {
@@ -31,6 +37,7 @@ export type ToastProps = BaseProps & {
   timeout: number | 'persistent';
   action?: ReactNode;
   dismissible?: boolean;
+  ref?: Ref<ToastRef> | undefined;
   variant?: Status | undefined;
 }
 

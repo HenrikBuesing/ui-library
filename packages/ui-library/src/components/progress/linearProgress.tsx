@@ -3,7 +3,6 @@ import type {LinearProgressProps} from './types';
 import styles  from './progress.module.scss';
 import {isStatus} from '@utils/checkTypes';
 import cls from '@utils/conditionalClass';
-import React from 'react';
 
 export function LinearProgress(props: LinearProgressProps) {
   const {

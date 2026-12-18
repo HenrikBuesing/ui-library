@@ -1,8 +1,8 @@
 import {beforeEach, describe, expect, type Mock, test, vi} from 'vitest';
 import {fireEvent, render} from '@testing-library/react';
 import type {RadioOption} from './types';
-import React, {useState} from 'react';
 import {RadioGroup} from './radioGroup';
+import {useState} from 'react';
 
 let fn: Mock<(...args: string[]) => string>;
 

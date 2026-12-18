@@ -2,7 +2,6 @@ import type {Meta, StoryObj} from '@storybook/react-vite';
 import {MenuHeader} from './menuHeader';
 import {BurgerMenu} from './burger';
 import {MenuItem} from './menuItem';
-import React from 'react';
 
 const meta = {
   title: 'Navigation/BurgerMenu',

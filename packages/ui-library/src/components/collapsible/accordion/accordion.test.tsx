@@ -2,7 +2,6 @@ import {describe, expect, test} from 'vitest';
 import {render} from '@testing-library/react';
 import {Accordion} from './accordion';
 import {Details} from '../details';
-import React from 'react';
 
 describe('accordion', () => {
   test('should render accordion', () => {

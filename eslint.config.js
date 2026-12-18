@@ -25,6 +25,7 @@ const baseConfig = [
     },
     rules: {
       ...reactPlugin.configs.recommended.rules,
+      ...reactPlugin.configs['jsx-runtime'].rules,
     }
   },
   eslint.configs.recommended,

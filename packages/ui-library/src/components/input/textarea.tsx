@@ -1,10 +1,9 @@
 import global from '../common/styles/global.module.scss';
-import React, {type CSSProperties} from 'react';
+import {type CSSProperties, useId} from 'react';
 import type {TextareaProps} from './types';
 import cls from '@utils/conditionalClass';
 import Wrapper from './internal/wrapper';
 import styles from './input.module.scss';
-import {useStableId} from '@utils/getId';
 
 export function Textarea(props: Omit<TextareaProps, 'placeholder'>) {
   const {
@@ -18,8 +17,10 @@ export function Textarea(props: Omit<TextareaProps, 'placeholder'>) {
     ...inputProps
   } = props;
 
-  const ID = id ?? useStableId();
-  const helpId = helpText ? useStableId() : undefined;
+  const generatedId = useId();
+  const generatedHelpId = useId();
+  const ID = id ?? generatedId;
+  const helpId = helpText ? generatedHelpId : undefined;
   const style = {
     '--uil-textarea-resize': resize,
     ...inputProps.style

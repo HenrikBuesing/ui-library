@@ -2,7 +2,6 @@ import global from '../common/styles/global.module.scss';
 import styles from './skeleton.module.scss';
 import type {SkeletonProps} from './types';
 import cls from '@utils/conditionalClass';
-import React from 'react';
 
 export function Skeleton(props: SkeletonProps) {
   const {
