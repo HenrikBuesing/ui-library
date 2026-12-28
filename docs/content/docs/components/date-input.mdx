@@ -1,0 +1,85 @@
+---
+title: DateInput
+description: Usage guide for typed date entry with a calendar popup
+---
+
+import DefaultDateInput, {DateInputStates} from '@/components/examples/date-input';
+
+`DateInput` lets users type a date or select one from the calendar. Store the selected date as a `Date` or `null`.
+Use [DatePicker](/docs/components/date-picker) for calendar-only selection.
+
+<DefaultDateInput/>
+
+<CodeDetails
+  lang="tsx"
+  code={`
+    <DateInput
+      placeholder="Appointment date"
+      value={date}
+      onChange={setDate}
+      activeView={new Date(2028, 3, 15)}
+      locale="en-US"
+      helpText="Use MM/DD/YYYY, for example 04/15/2028."
+    />
+`}
+/>
+
+## Typing a date
+
+Use digits `0` through `9` to enter the day, month, and four-digit year in the order used by `locale`. For example, type `04/15/2028` with
+`en-US` or `15.04.2028` with `de-DE`. Press Enter or leave the field to commit the date. Clearing the field and
+committing it calls `onChange(null)`.
+
+Both typed dates and calendar selections respect `min` and `max`, including the endpoints. Invalid or out-of-range
+text reverts to the last selected value on commit. See [calendar keyboard navigation](/docs/components/date-picker#keyboard-navigation)
+for keys available in the popup.
+
+## Read-only and error states
+
+Use `readOnly` for a value that should remain focusable while editing and calendar selection are blocked. Use
+`disabled` to disable the field. Set `error` and `helpText` together to show an error message from your own validation.
+
+<DateInputStates/>
+
+<CodeDetails
+  lang="tsx"
+  code={`<DateInput
+    placeholder="Confirmed date"
+    value={new Date(2028, 3, 15)}
+    onChange={() => {}}
+    locale="en-US"
+    readOnly
+  />
+
+  <DateInput
+    placeholder="Travel date"
+    value={date}
+    onChange={setDate}
+    activeView={new Date(2028, 3, 15)}
+    locale="en-US"
+    variant="outlined"
+    error={date === null}
+    helpText={date === null ? 'Choose a travel date.' : undefined}
+  />`}
+/>
+
+## Props
+
+| Name | Type | Default | Description |
+| --- | --- | --- | --- |
+| activeView | `Date` | Current month when `value` is `null` | Sets the starting month for an empty selection |
+| ariaLabels | `{ calendar: string, next: string, previous: string }` | `Date picker`, `Next month`, `Previous month` | Accessible names for the calendar and its month buttons |
+| dark | `boolean` | `false` | Uses the dark-mode style |
+| defaultDate | `Date` | - | Currently ignored. Set the initial selection through `value` |
+| disabled | `boolean` | `false` | Disables the field and calendar control |
+| error | `boolean` | `false` | Applies error styling to the field and help text |
+| helpText | `string` | - | Text below the field |
+| locale | `string` | Runtime locale | Sets the order of typed date parts and formats the displayed date and calendar labels |
+| max | `Date` | - | Latest accepted date |
+| min | `Date` | - | Earliest accepted date |
+| onChange | `(date: Date \| null) => void` | Required | Receives a valid date or `null` when the field is cleared |
+| placeholder | `string` | Required | Floating field label |
+| readOnly | `boolean` | `false` | Prevents editing and opening the calendar |
+| value | `Date` \| `null` | Required | Selected date, or `null` for an empty field |
+| variant | `basic` \| `outlined` | `basic` | Sets the field style |
+| weekStart | `mon` \| `sun` | `mon` | First day of the displayed week |

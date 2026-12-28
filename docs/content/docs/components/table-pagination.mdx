@@ -91,8 +91,8 @@ selection to page `1` and calls `onChange` with the new count.
 
 ## Control customization
 
-Use `nextButton` and `prevButton` to customize the icons. The current implementation applies `nextLabel` to the previous
-button and `prevLabel` to the next button, so the example passes the labels in that order.
+Use `nextButton` and `prevButton` to customize the icons. Set `nextLabel` and `prevLabel` to give the next and previous
+buttons accessible names.
 
 <IconTabPagination/>
 
@@ -120,9 +120,9 @@ button and `prevLabel` to the next button, so the example passes the labels in t
 | entries | `number` | Required | Total number of rows |
 | entriesDescription | `string` | **of** | Sets the text between current rows & total rows |
 | nextButton | `node` | - | Use a custom icon |
-| nextLabel | `string` | `Go to next page` | Applied to the previous button in the current implementation |
+| nextLabel | `string` | `Go to next page` | Accessible name for the next-page button |
 | onChange | `(page: number, count: number) => void` | - | Receives the selected page and rows per page |
 | prevButton | `node` | - | Use a custom icon |
-| prevLabel | `string` | `Go to previous page` | Applied to the next button in the current implementation |
+| prevLabel | `string` | `Go to previous page` | Accessible name for the previous-page button |
 | rowLabel | `string` | **Rows per page** | Sets text before the select dropdown |
 | rows | `number[]` | **[10, 25, 50, 100]** | Sets row count options |

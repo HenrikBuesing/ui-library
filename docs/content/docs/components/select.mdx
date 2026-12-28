@@ -1,0 +1,91 @@
+---
+title: Select
+description: Usage guide for single and multiple selection, grouped options, and search
+---
+
+import DefaultSelect, {SearchableSelect} from '@/components/examples/select';
+
+`Select` displays a dropdown with one or more selectable options. Keep the selection in state and pass it back through `value`.
+
+<DefaultSelect/>
+
+<CodeDetails lang="tsx"
+  code={`
+const options = [
+   {value: 'coffee', label: 'Coffee'},
+   {value: 'tea', label: 'Tea'},
+   {value: 'water', label: 'Water'},
+];
+
+ <Select placeholder="Choose a drink" options={options} value={drink} onChange={setDrink}/>;
+`}
+/>
+
+## Multiple selection
+
+Set `multi` to allow more than one selection. In this mode, `value` is a string array and `onChange` receives the updated
+array. Selecting an option again removes it from the selection. The list stays open so users can make more selections.
+
+## Grouped options and search
+
+Supply an array of option groups to display headings. Each group has a `label` and its own `options` array. Give each
+option a unique `value`. Set `disabled` on a group to disable all of its options, or set it on an individual option.
+
+Set `searchable` to filter options by label as users type. The search ignores case. Use `searchPlaceholder` to change
+the search field's label.
+
+<SearchableSelect/>
+
+<CodeDetails
+  lang="tsx"
+  code={`const groups = [
+  {
+    label: 'Citrus',
+    options: [
+      {value: 'orange', label: 'Orange'},
+      {value: 'lemon', label: 'Lemon', disabled: true},
+    ],
+  },
+  {
+    label: 'Berries',
+    options: [
+      {value: 'blueberry', label: 'Blueberry'},
+      {value: 'raspberry', label: 'Raspberry'},
+    ],
+  },
+];
+
+const [fruit, setFruit] = useState<string[]>([]);
+
+<Select
+  placeholder="Choose fruit"
+  options={groups}
+  value={fruit}
+  onChange={setFruit}
+  multi
+  searchable
+  searchPlaceholder="Search fruit"
+  width="16rem"
+/>`}
+/>
+
+## Keyboard navigation
+
+Use the arrow keys to open the list or move through enabled options, Enter to select the active option, and Escape
+to close the list. When focus is on the trigger, Home and End jump to the first and last enabled options in the open list.
+
+## Props
+
+| Name | Type | Default | Description |
+| --- | --- | --- | --- |
+| dark | `boolean` | `false` | Uses the dark-mode style |
+| disabled | `boolean` | `false` | Disables the control |
+| multi | `boolean` | `false` | Enables multiple selections |
+| onChange | `(value: string) => void` \| `(value: string[]) => void` | Required | Receives the selected value or array of values |
+| openPosition | `top` \| `bottom` | `bottom` | Opens the list above or below the trigger |
+| options | Option array or option group array | Required | Each option has a string `value`, a string `label`, and optional `disabled` |
+| placeholder | `string` | Required | Text shown when no option is selected |
+| searchable | `boolean` | `false` | Adds a search field |
+| searchPlaceholder | `string` | `Search options` | Label for the search field |
+| value | `string` \| `string[]` | Required | Use a string for single selection or an array with `multi`. Start with `''` or `[]` for an empty selection |
+| width | `number` \| `string` | `100%` with a `10rem` minimum | Sets the width of the control and its list |

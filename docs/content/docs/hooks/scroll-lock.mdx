@@ -1,0 +1,35 @@
+---
+title: useScrollLock
+description: Usage guide for locking and restoring page scrolling
+---
+
+`useScrollLock` locks the page at its current vertical scroll position while an overlay is active. When the lock is
+released or the component unmounts, the hook restores that scroll position.
+
+## Parameters
+
+| Name | Type | Description |
+| --- | --- | --- |
+| active | `boolean` | Whether the overlay or other UI that needs the lock is active |
+| scrollable | `boolean` | Whether scrolling should remain enabled while active. Pass `false` to lock it |
+
+## Usage Example
+
+Call the hook inside a client component. In this example, the same state controls the panel and the scroll lock.
+
+```tsx
+export function ExpandablePanel() {
+  const [open, setOpen] = useState(false);
+
+  useScrollLock(open, false);
+
+  return (
+    <>
+      <button type="button" aria-expanded={open} onClick={() => setOpen(!open)}>
+        {open ? 'Close panel' : 'Open panel'}
+      </button>
+      {open && <div>Panel content</div>}
+    </>
+  );
+}
+```

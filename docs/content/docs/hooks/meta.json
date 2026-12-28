@@ -2,6 +2,7 @@
   "title": "Hooks",
   "pages": [
     "index",
-    "contrast-color"
+    "contrast-color",
+    "scroll-lock"
   ]
 }
