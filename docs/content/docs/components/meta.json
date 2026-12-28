@@ -1,0 +1,32 @@
+{
+  "title": "Components",
+  "pages": [
+    "index",
+    "---Inputs---",
+    "button",
+    "input",
+    "input-decorator",
+    "textarea",
+    "checkbox",
+    "switch",
+    "radio",
+    "radio-group",
+    "---Feedback---",
+    "dialog",
+    "dialog-title",
+    "dialog-content",
+    "dialog-controls",
+    "toast",
+    "progress",
+    "skeleton",
+    "---Data Display---",
+    "accordion",
+    "details",
+    "tag",
+    "---Navigation---",
+    "breadcrumbs",
+    "burger-menu",
+    "pagination",
+    "table-pagination"
+  ]
+}

@@ -1,0 +1,51 @@
+---
+title: BurgerMenu
+description: Showcase and usage guide of the burger-menu component
+---
+
+import DefaultBurger, {IconBurger} from '@/components/examples/burger-menu';
+
+The BurgerMenu component is a toggleable sidebar navigation menu that opens and closes via a burger button.
+
+## Alignment
+
+The `alignment` prop controls whether the sidebar menu should open on the left or right side of the screen.
+
+<DefaultBurger align={'right'}/>
+<DefaultBurger align={'left'}/>
+
+<CodeDetails
+  lang="jsx"
+  code={`<BurgerMenu alignment={'right'}>...</BurgerMenu>
+  <BurgerMenu alignment={'left'}>...</BurgerMenu>`}
+/>
+
+## Icon customisation
+
+The close and open icons can be customized with the `openIcon` and `closeIcon` prop.
+
+<IconBurger/>
+
+<CodeDetails
+  lang="jsx"
+  code={`<BurgerMenu alignment={'right'} openIcon={openIcon} closeIcon={closeIcon}>...</BurgerMenu>`}
+/>
+
+## MenuHeader & MenuItem
+
+The `MenuHeader` and `MenuItem` components are helper components for the burger menu.
+They accept `children` as props and are only useful in combination with the `BurgerMenu` component.
+
+<Callout type={'info'}>
+  Every example on this page uses these components.
+</Callout>
+
+## Props
+
+| Name | Type | Default | Description |
+| --- | --- | --- | --- |
+| alignment | `left` \| `right` | - | Controls whether the menu will open form the left or right side |
+| children | `node` | - | Content of the component |
+| closeIcon | `node` | - | Customize the close icon |
+| dark | `boolean` | **false** | Use the darkmode style |
+| openIcon | `node` | - | Customize the open icon |

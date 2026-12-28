@@ -12,20 +12,13 @@ const exclude = [
 
 export default defineConfig(
   {
-    css: {
-      preprocessorOptions: {
-        scss: {
-          api: 'modern-compiler'
-        }
-      }
-    },
     test: {
       globals: true,
       environment: 'jsdom',
       alias: {
-        "@common": path.resolve(__dirname, './src/components/common/'),
-        "@hooks": path.resolve(__dirname, './src/hooks/'),
-        "@utils": path.resolve(__dirname, './src/utils/')
+        "@common": path.resolve(import.meta.dirname, './src/components/common/'),
+        "@hooks": path.resolve(import.meta.dirname, './src/hooks/'),
+        "@utils": path.resolve(import.meta.dirname, './src/utils/')
       },
       exclude: [
         ...exclude,

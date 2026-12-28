@@ -1,6 +1,15 @@
 import {fireEvent, render, screen, within} from '@testing-library/react';
 import {BurgerMenu, MenuHeader, MenuItem} from './index';
-import {describe, expect, test} from 'vitest';
+import {afterAll, beforeAll, describe, expect, test, vi} from 'vitest';
+
+// jsdom reports an error when scroll-lock cleanup calls window.scrollTo.
+beforeAll(() => {
+  vi.spyOn(window, 'scrollTo').mockImplementation(() => undefined);
+});
+
+afterAll(() => {
+  vi.restoreAllMocks();
+});
 
 describe('general', () => {
   test('should render burger control button', () => {
