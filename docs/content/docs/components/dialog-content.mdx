@@ -32,7 +32,7 @@ This component is a utility component designed for the [`Dialog`](/docs/componen
   <Content/>
 
   ```tsx
-  <DialogContent>Dialog title</DialogContent>
+  <DialogContent>Dialog content</DialogContent>
   ```
 </Callout>
 
@@ -62,7 +62,7 @@ You can separate the content of the dialog from other elements by using the `div
 
 ## Accessibility
 
-Use the `id` prop in combination with the dialog's `describedby` prop to add additional context for Accessibility-Tools.
+Match the content's `id` with the dialog's `describedby` prop to use that content as its accessible description.
 
 <DialogAC/>
 
@@ -87,6 +87,6 @@ Use the `id` prop in combination with the dialog's `describedby` prop to add add
 
 | Name | Type | Default | Description |
 | --- | --- | --- | --- |
-| children | `node` | - | Content of the component |
-| divider | `boolean` | - | Enables divider styles |
+| children | `ReactNode` | Required | Content of the dialog body |
+| divider | `boolean` | `false` | Adds borders above and below the content |
 | id | `string` | - | Set the `id` attribute |

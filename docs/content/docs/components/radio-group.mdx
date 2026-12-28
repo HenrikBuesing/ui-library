@@ -5,7 +5,8 @@ description: Showcase and usage guide of the radio-group component
 
 import DefaultRadio, {GroupColor, GroupDirection, GroupInactive} from '@/components/examples/radio-group';
 
-The radioGroup component allows users to select an option from a set of [radio](/docs/components/radio) components.
+`RadioGroup` renders a set of [radio inputs](/docs/components/radio). Give each group its own `name`, then use `selected`
+and `onChange` to track the active option. Use string option values with `selected`, which compares the value directly.
 
 <DefaultRadio/>
 
@@ -18,6 +19,7 @@ The radioGroup component allows users to select an option from a set of [radio](
   ];
 
   <RadioGroup
+    name={'example-options'}
     options={options}
     selected={selectedValue}
     onChange={(e) => {setSelectedValue(e.target.value)}}
@@ -70,16 +72,18 @@ Individual options can be deactivated or all at once.
   ];
 
   <RadioGroup
+    name={'example-options'}
     options={options}
     selected={selectedValue}
     onChange={(e) => {setSelectedValue(e.target.value)}}
   />
 
-  <RadioGroup options={options} disabled/>`}
+  <RadioGroup name={'disabled-options'} options={options} disabled/>`}
 />
 
 <Callout type={'info'}>
-  The disabled state of the grouped radio component will take precedence over the individual disabled states.
+  Omit the group's `disabled` prop to use each option's setting. `disabled={true}` disables every option, and
+  `disabled={false}` enables every option.
 </Callout>
 
 ## Color
@@ -97,6 +101,7 @@ You can customize the checkmark color using any value supported by the `backgrou
   ];
 
   <RadioGroup
+    name={'colored-options'}
     color={'#11aa33'}
     options={options}
     selected={selectedValue}
@@ -104,6 +109,7 @@ You can customize the checkmark color using any value supported by the `backgrou
   />
 
   <RadioGroup
+    name={'colored-disabled-options'}
     color={'#11aa33'}
     options={options}
     selected={'foo'}
@@ -124,11 +130,11 @@ You can customize the checkmark color using any value supported by the `backgrou
 | color | `string` | - | Color of the checkmark |
 | dark | `boolean` | **false** | Use the darkmode style |
 | direction | `row` \| `column` | **column** | Direction of the options |
-| disabled | `boolean` | **false** | Disables the component |
+| disabled | `boolean` | Uses each option's setting | Overrides the disabled state of every option when provided |
 | name | `string` | - | Sets the name attribute for every radio option |
 | onChange | `ChangeEventHandler<HTMLInputElement>` | - | On change handler |
-| options | `RadioOption[]` | - | Radio options |
-| selected | `string` | - | Selected radio option |
+| options | `RadioOption[]` | Required | Radio options |
+| selected | `string` | - | Value of the selected option |
 
 ### RadioOption
 
@@ -136,6 +142,6 @@ You can customize the checkmark color using any value supported by the `backgrou
 | --- | --- | --- | --- |
 | disabled | `boolean` | **false** | Disables the option |
 | id | `string` | - | Id for the radio input |
-| label | `node` | - | Label of the option |
+| label | `ReactNode` | Required | Label of the option |
 | title | `string` | - | Title attribute of the radio input |
-| value | `string` \| `number` | - | Value of the radio input |
+| value | `string` \| `number` | Required | Value of the radio input. Use a string to match `selected` |

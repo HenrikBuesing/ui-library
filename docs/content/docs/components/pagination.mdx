@@ -28,8 +28,7 @@ The `pages` prop defines how many pages will be available to navigate.
 
 ## Active page
 
-You can set the currently selected page with the `activePage` prop. \
-If the prop is omitted, it will fall back to `1`.
+The component starts on `activePage`, which defaults to `1`. It updates its selection when users navigate or when `activePage` changes.
 
 <ActivePage/>
 
@@ -44,8 +43,7 @@ If the prop is omitted, it will fall back to `1`.
 
 ## Change detection
 
-You can handle navigation changes with the prop `onChange`. The function will be called whenever one of the controls or
-any visible page is clicked.
+`onChange` receives the selected page number when users activate a page button or an enabled navigation control.
 
 <ChangePages/>
 
@@ -61,7 +59,7 @@ any visible page is clicked.
 
 ### Visibility
 
-The props `disableFirstButton`, `disablepreviousButton`, `disableNextButton` and `disableLastButton` determine whether
+The props `disableFirstButton`, `disablePrevButton`, `disableNextButton` and `disableLastButton` determine whether
 a control should be hidden. \
 By default, all controls are visible.
 
@@ -76,7 +74,7 @@ By default, all controls are visible.
 
 ### Custom icons
 
-You can use different icons for the controls, by using the `firstButton`, `previousButton`, `nextButton` or `lastButton` prop.
+You can use different icons for the controls, by using the `firstButton`, `prevButton`, `nextButton` or `lastButton` prop.
 
 <IconPages/>
 
@@ -116,8 +114,8 @@ Customize the amount of visible pages around the currently selected page with th
 
 ## Accessibility
 
-Every control and page has the ARIA attribute `aria-label`. You can customize it by using the `ariaLabels` prop. \
-By default, the aria-label attributes are set to `Go to (first/previous/next/last/) page` and `Go to page x`.
+Use `ariaLabels` to override the accessible names of the navigation buttons. The defaults are `Go to first page`,
+`Go to previous page`, `Go to next page`, `Go to last page`, and `Go to page N`. The component appends the page number to your `page` label.
 
 <AriaPages/>
 
@@ -138,17 +136,18 @@ By default, the aria-label attributes are set to `Go to (first/previous/next/las
 
 | Name | Type | Default | Description |
 | --- | --- | --- | --- |
-| activePage | `number` | **1** | currently selected page |
-| ariaLabels | `object` | - | Sets the aria-label attributes for the controls and pages |
+| activePage | `number` | **1** | Starting page. The selection updates when this prop changes |
+| ariaLabels | `AriaLabels` | - | Overrides labels through the optional `first`, `last`, `next`, `prev`, and `page` keys |
 | boundary | `number` | **1** | Visible pages at the pagination bounds |
-| disableFirstButton | `boolean` | **false** | Enable or disable the first page control |
-| disableLastButton | `boolean` | **false** | Enable or disable the last page control |
-| disableNextButton | `boolean` | **false** | Enable or disable the next page control |
-| disablePrevButton | `boolean` | **false** | Enable or disable the previous page control |
+| dark | `boolean` | **false** | Uses the dark-mode style |
+| disableFirstButton | `boolean` | **false** | Hides the first-page control |
+| disableLastButton | `boolean` | **false** | Hides the last-page control |
+| disableNextButton | `boolean` | **false** | Hides the next-page control |
+| disablePrevButton | `boolean` | **false** | Hides the previous-page control |
 | firstButton | `node` | - | Use a custom icon |
 | lastButton | `node` | - | Use a custom icon |
 | nextButton | `node` | - | Use a custom icon |
-| onChange | `function` | - | On change, get the current page |
+| onChange | `(page: number) => void` | - | Receives the page selected by the user |
 | prevButton | `node` | - | Use a custom icon |
-| pages | `number` | - | Number of available pages |
+| pages | `number` | Required | Number of available pages, at least `1` |
 | siblings | `number` | **1** | Number of pages surrounding the selected page |

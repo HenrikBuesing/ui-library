@@ -1,8 +1,8 @@
 'use client';
 import {RadioGroup, RadioOption} from '@hbuesing/ui-library';
 import {usePreviewDarkMode} from './use-preview-dark-mode';
+import React, {type ChangeEvent, useId} from 'react';
 import {PreviewRow} from './preview-layout';
-import React, {ChangeEvent} from 'react';
 
 const options: RadioOption[] = [
   {label: 'Foo', value: 'foo'},
@@ -12,28 +12,30 @@ const options: RadioOption[] = [
 
 export default function DefaultGroup() {
   const dark = usePreviewDarkMode();
+  const groupName = useId();
   const [selectedValue, setSelectedValue] = React.useState('foo');
 
   return (
     <PreviewRow>
-      <RadioGroup options={options} selected={selectedValue} onChange={(e: ChangeEvent<HTMLInputElement>) => {setSelectedValue(e.target.value)}} dark={dark}/>
+      <RadioGroup name={groupName} options={options} selected={selectedValue} onChange={(e: ChangeEvent<HTMLInputElement>) => {setSelectedValue(e.target.value)}} dark={dark}/>
     </PreviewRow>
   );
 }
 
 export function GroupDirection() {
   const dark = usePreviewDarkMode();
+  const groupName = useId();
   const [rowValue, setRowValue] = React.useState('foo');
   const [colValue, setColValue] = React.useState('foo');
 
   return (
     <>
       <PreviewRow>
-        <RadioGroup name={'row'} direction={'row'} options={options} selected={rowValue} onChange={(e: ChangeEvent<HTMLInputElement>) => {setRowValue(e.target.value)}} dark={dark}/>
+        <RadioGroup name={`${groupName}-row`} direction={'row'} options={options} selected={rowValue} onChange={(e: ChangeEvent<HTMLInputElement>) => {setRowValue(e.target.value)}} dark={dark}/>
       </PreviewRow>
 
       <PreviewRow>
-        <RadioGroup name={'column'} direction={'column'} options={options} selected={colValue} onChange={(e: ChangeEvent<HTMLInputElement>) => {setColValue(e.target.value)}} dark={dark}/>
+        <RadioGroup name={`${groupName}-column`} direction={'column'} options={options} selected={colValue} onChange={(e: ChangeEvent<HTMLInputElement>) => {setColValue(e.target.value)}} dark={dark}/>
       </PreviewRow>
     </>
   );
@@ -41,6 +43,7 @@ export function GroupDirection() {
 
 export function GroupInactive() {
   const dark = usePreviewDarkMode();
+  const groupName = useId();
 
   const disabled: RadioOption[] = [
     {label: 'Foo', value: 'foo'},
@@ -52,19 +55,21 @@ export function GroupInactive() {
 
   return (
     <PreviewRow>
-      <RadioGroup options={disabled} selected={selectedValue} onChange={(e: ChangeEvent<HTMLInputElement>) => {setSelectedValue(e.target.value)}} dark={dark}/>
-      <RadioGroup options={disabled} disabled dark={dark}/>
+      <RadioGroup name={groupName} options={disabled} selected={selectedValue} onChange={(e: ChangeEvent<HTMLInputElement>) => {setSelectedValue(e.target.value)}} dark={dark}/>
+      <RadioGroup name={`${groupName}-disabled`} options={disabled} disabled dark={dark}/>
     </PreviewRow>
   );
 }
 
 export function GroupColor() {
   const dark = usePreviewDarkMode();
+  const groupName = useId();
   const [selectedValue, setSelectedValue] = React.useState('foo');
 
   return (
     <PreviewRow>
       <RadioGroup
+        name={groupName}
         color={'#11aa33'}
         options={options}
         selected={selectedValue}
@@ -73,6 +78,7 @@ export function GroupColor() {
       />
 
       <RadioGroup
+        name={`${groupName}-disabled`}
         color={'#11aa33'}
         options={options}
         selected={'foo'}

@@ -22,26 +22,26 @@ A table pagination component lets users navigate through tabular data split acro
 
 ## Entries
 
-The `entries` prop determines, how many total rows will be available to navigate.
+Set `entries` to the total number of rows across all pages.
 
 <EntriesPagination/>
 
 <CodeDetails
   lang="tsx"
-  code={`<EntriesPagination entries={500}/>
-  <EntriesPagination entries={1000}/>`}
+  code={`<TablePagination entries={500}/>
+  <TablePagination entries={1000}/>`}
 />
 
 ## Rows
-By default, users can select between 10, 25, 50 or 100 rows to be displayed at a time. Use the `rows` prop to override
-the select options.
+The default rows-per-page options are `10`, `25`, `50`, and `100`. Use `rows` to supply a non-empty list of positive counts.
+The first count is selected initially.
 
 <RowsPagination/>
 
 <CodeDetails
   lang="tsx"
-  code={`<EntriesPagination entries={500} rows={[25, 50, 100]}/>
-  <EntriesPagination entries={1000} rows={[50, 100, 250]}/>`}
+  code={`<TablePagination entries={500} rows={[25, 50, 100]}/>
+  <TablePagination entries={1000} rows={[50, 100, 250]}/>`}
 />
 
 ## Text overrides
@@ -70,7 +70,7 @@ The `entriesDescription` overrides the text between the current rows and total e
 
 ## ActivePage
 
-You can set the currently selected page (defaults to `1`) with the `activePage` prop.
+Use `activePage` to set the initial page. It defaults to `1`, and the component tracks subsequent selections internally.
 
 <ActiveTabPagination/>
 
@@ -80,19 +80,19 @@ You can set the currently selected page (defaults to `1`) with the `activePage` 
 />
 
 <Callout type="warn">
-  Pages will be calculated based on the entries and currently selected row count. \
-  If the prop is greater than the calculated number of pages, it will fall back to the last page. \
-  If it is smaller than 0, it will fall back to `1`.
+  For a non-empty table, the initial page is clamped between `1` and the page count calculated from `entries` and
+  the first `rows` option.
 </Callout>
 
 ## Change detection
 
-You can handle navigation changes with the prop `onChange`. \
-The function uses two parameters: `newPage`, the navigated page & `count`, the currently selected row count.
+`onChange(page, count)` reports the selected page and rows per page. Changing the rows-per-page option resets the
+selection to page `1` and calls `onChange` with the new count.
 
 ## Control customization
 
-The navigation controls can be customized, by overriding the icons or aria-labels.
+Use `nextButton` and `prevButton` to customize the icons. The current implementation applies `nextLabel` to the previous
+button and `prevLabel` to the next button, so the example passes the labels in that order.
 
 <IconTabPagination/>
 
@@ -115,13 +115,14 @@ The navigation controls can be customized, by overriding the icons or aria-label
 
 | Name | Type | Default | Description |
 | --- | --- | --- | --- |
-| activePage | `number` | **1** | currently selected page |
-| entries | `number` | - | Number of total entries |
+| activePage | `number` | **1** | Initial page |
+| dark | `boolean` | **false** | Uses the dark-mode style |
+| entries | `number` | Required | Total number of rows |
 | entriesDescription | `string` | **of** | Sets the text between current rows & total rows |
 | nextButton | `node` | - | Use a custom icon |
-| nextLabel | `string` | **Go to next page** | Sets aria-label attribute |
-| onChange | `function` | - | On change, get the current page |
+| nextLabel | `string` | `Go to next page` | Applied to the previous button in the current implementation |
+| onChange | `(page: number, count: number) => void` | - | Receives the selected page and rows per page |
 | prevButton | `node` | - | Use a custom icon |
-| prevLabel | `string` | **Go to previous page** | Sets aria-label attribute |
+| prevLabel | `string` | `Go to previous page` | Applied to the next button in the current implementation |
 | rowLabel | `string` | **Rows per page** | Sets text before the select dropdown |
 | rows | `number[]` | **[10, 25, 50, 100]** | Sets row count options |

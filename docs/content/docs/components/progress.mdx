@@ -21,7 +21,7 @@ Currently, two types of progress components are available: `CircularProgress` an
 
 ### Size
 
-Use the `size` prop to modify the components size. By default, the size is set to 30.
+Use `size` to set both the width and height. The default is `1.875rem`. Numbers are interpreted as pixels.
 
 <CircleSize/>
 
@@ -32,9 +32,9 @@ Use the `size` prop to modify the components size. By default, the size is set t
   <CircularProgress size={'70px'}/> // you can also use px or rem units`}
 />
 
-### Deterministic
+### Determinate progress
 
-If the `value` prop is provided, the component switches to a determinate loading state, reflecting specific progress.
+Pass a percentage from `0` to `100` to show determinate progress. Omit `value` to show indeterminate progress.
 
 <CircleDeterminate/>
 
@@ -77,21 +77,20 @@ The `color` prop allows you to change the color of the loading spinner.
 
 ### Size
 
-Modify the height of the progress-bar. By default, the height is set to 5.
-The progress-bar will always match the width of its parent component.
+Set the bar's `height` and `width` independently. The defaults are `6px` high and `6rem` wide. Numbers are interpreted as pixels.
 
 <LinearSize/>
 
 <CodeDetails
   lang="tsx"
-  code={`<LinearProgress size={3}/>
-  <LinearProgress size={6}/>
-  <LinearProgress size={'9px'}/> // you can also use px or rem units`}
+  code={`<LinearProgress height={3}/>
+  <LinearProgress height={6}/>
+  <LinearProgress height={'9px'} width={'8rem'}/>`}
 />
 
-### Deterministic
+### Determinate progress
 
-If the `value` prop is provided, the component switches to a determinate loading state, reflecting specific progress.
+Pass a percentage from `0` to `100` to show determinate progress. Omit `value` to show indeterminate progress.
 
 <LinearDeterminate/>
 
@@ -127,8 +126,20 @@ The `color` prop allows you to change the color of the progress-bar.
 
 | Name | Type | Default | Description |
 | --- | --- | --- | --- |
-| aria-label | `string` | **Linear/Circular progressbar** | Sets the aria-label attribute for the node with the role progressbar |
-| color | `string` | **info** | color of the component |
-| dark | `boolean` | **false** | Use the darkmode style |
-| size | `number` \| `string` | **30** \| **5** | Increase or decrease the components size |
-| value | `number` | - | Switches the component to a determinate state |
+| ariaLabel | `string` | `Circular progressbar` or `Linear progressbar` | Sets the accessible name of the progress bar |
+| color | Status color or CSS color | `info` | Sets the circle stroke or linear bar fill |
+| dark | `boolean` | `false` | Uses the dark-mode style |
+| value | `number` | - | Percentage from `0` to `100`. Omit for indeterminate progress |
+
+### CircularProgress
+
+| Name | Type | Default | Description |
+| --- | --- | --- | --- |
+| size | `number` \| `string` | `1.875rem` | Width and height of the circle |
+
+### LinearProgress
+
+| Name | Type | Default | Description |
+| --- | --- | --- | --- |
+| height | `number` \| `string` | `6px` | Height of the bar |
+| width | `number` \| `string` | `6rem` | Width of the bar |

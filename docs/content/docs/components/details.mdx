@@ -34,7 +34,7 @@ The position of the icon can be set to `start` (default) or `end`.
 
 ## Custom icon
 
-By default, Detailss will be rendered with a chevron icon. To customize the icon, use the `icon` prop.
+`Details` uses a chevron by default. Pass `icon` to replace it.
 
 <DetailsIcon/>
 
@@ -64,13 +64,13 @@ Use the `divider` prop to add a divider between the summary and the content.
 
 | Name | Type | Default | Description |
 | --- | --- | --- | --- |
-| children | `node` | - | Content of the component |
+| children | `ReactNode` | Required | Content shown when expanded |
 | dark | `boolean` | **false** | Use the darkmode style |
 | divider | `boolean` | **false** | Add a divider between summary and content |
-| summary | `string` | - | Summary text |
-| icon | `Node` | - | Use a custom expand/collapse icon |
+| summary | `ReactNode` | Required | Content of the clickable summary |
+| icon | `ReactNode` | Chevron | Uses a custom expand/collapse icon |
 | iconPosition | `start` \| `end` | **start** | Set the position of the icon |
 
 <Callout type={'info'}>
-  In addition to these props the component uses the default html `details` props (e.g. `name`).
+  `Details` forwards native details props such as `open`, `name`, and `onToggle`, along with `ref`, to the underlying element.
 </Callout>

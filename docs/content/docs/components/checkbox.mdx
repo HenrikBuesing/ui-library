@@ -57,10 +57,11 @@ You can customize the checkmark color using any value supported by the `backgrou
 
 | Name | Type | Default | Description |
 | --- | --- | --- | --- |
-| children | `node` | - | Content of the component |
-| color | `string` | - | Color of the button |
+| children | `ReactNode` | - | Content of the associated label |
+| color | CSS `background-color` | - | Checkmark color |
 | dark | `boolean` | **false** | Use the darkmode style |
 
 <Callout type={'info'}>
-  In addition to these props the component uses the default html `input` props (e.g. `checked`).
+  Native input props such as `checked`, `defaultChecked`, `onChange`, and `ref` apply to the underlying checkbox.
+  If you omit `children`, provide an accessible name with `aria-label` or an external label.
 </Callout>

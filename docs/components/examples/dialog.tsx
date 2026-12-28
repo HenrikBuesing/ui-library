@@ -150,12 +150,11 @@ export function DialogAlert() {
     <PreviewRow>
       <Button variant={'outlined'} dark={dark} onClick={() => {setIsVisible(true)}}>Show Dialog</Button>
 
-      <Dialog dark={dark} open={isVisible} ariaModal labelledby={'dialog-title'} describedby={'dialog-content'}  onCancel={() => {setIsVisible(false)}}>
+      <Dialog dark={dark} open={isVisible} ariaModal labelledby={'dialog-title'} describedby={'dialog-content'} onCancel={() => {setIsVisible(false)}}>
         <DialogTitle id={'dialog-title'}>Simple dialog</DialogTitle>
 
-        <DialogContent>
-          <span id={'dialog-content'}>This text will be used for the <q>aria-describedby</q> property</span>
-          <span>Additional context</span>
+        <DialogContent id={'dialog-content'}>
+          This dialog needs your confirmation before continuing.
         </DialogContent>
 
         <DialogControls>

@@ -123,15 +123,14 @@ The `scrollable` prop overrides the default behaviour that would normally disabl
 
 ## OnCancel Callback
 
-The `onCancel` event will run whenever users close the dialog with the Escape key.
+`onCancel` handles the native dialog cancellation event, such as when a user presses Escape. Update the
+state behind `open` in the callback to keep it in sync with the dialog. Call `event.preventDefault()` to keep the dialog open.
 
-<Callout type={'warning'}>
-  The `onCancel` & `disableEscapeKey` props are mutually exclusive.
-</Callout>
+The `Dialog` type requires exactly one of `onCancel` and `disableEscapeKey`.
 
 ## DisableEscapeKey
 
-You can prevent users from closing the dialog with the escape key.
+Set `disableEscapeKey` to prevent Escape from closing the dialog. Provide a control inside the dialog that sets `open` to `false`.
 
 <DialogESC/>
 
@@ -155,10 +154,15 @@ You can prevent users from closing the dialog with the escape key.
   </Dialog>`}
 />
 
+## Backdrop
+
+`onClickBackdrop` runs when the user presses the mouse button on the backdrop. To dismiss the dialog from the backdrop,
+set the state behind `open` to `false` in the callback.
+
 ## Accessibility
 
-The `ariaModal`, `describedby` and `labelledby` props can be used to provide additional accessibility information for users. \
-If the `ariaModal` prop is provided, the role of the dialog will change from `dialog` to `alertdialog`.
+Use `labelledby` and `describedby` to reference the IDs of the dialog's title and description. Set `ariaModal={true}`
+to set `aria-modal` and render the `alertdialog` role. The default role is `dialog`.
 
 <DialogAlert/>
 
@@ -169,9 +173,8 @@ If the `ariaModal` prop is provided, the role of the dialog will change from `di
   <Dialog open={isVisible} ariaModal labelledby={'dialog-title'} describedby={'dialog-content'}  onCancel={() => {setIsVisible(false)}}>
     <DialogTitle id={'dialog-title'}>Simple dialog</DialogTitle>
 
-    <DialogContent>
-      <span id={'dialog-content'}>This text will be used for the <q>aria-describedby</q> property</span>
-      <span>Additional context</span>
+    <DialogContent id={'dialog-content'}>
+      This dialog needs your confirmation before continuing.
     </DialogContent>
 
     <DialogControls>
@@ -186,13 +189,14 @@ If the `ariaModal` prop is provided, the role of the dialog will change from `di
 
 | Name | Type | Default | Description |
 | --- | --- | --- | --- |
-| ariaModal | `Booleanish` | - | Set the `aria-modal` attribute |
-| children | `node` | - | Content of the component |
+| ariaModal | `boolean` \| `"true"` \| `"false"` | - | Sets `aria-modal`. A truthy value also selects the `alertdialog` role |
+| children | `ReactNode` | Required | Dialog content |
 | dark | `boolean` | **false** | Use the darkmode style |
 | describedby | `string` | - | Set the `aria-describedby` attribute |
-| disableEscapeKey | `boolean` | **false** | Prevent users from closing the dialog with the Escape key ⚠️ Mutually exclusive with `onCancel` |
+| disableEscapeKey | `boolean` | Required when `onCancel` is omitted | Controls whether Escape can close the dialog |
 | labelledby | `string` | - | Set the `aria-labelledby` attribute |
-| onCancel | `func` | - | Callback function whenever users press the Escape key |
-| onClickBackdrop | `func` | - | Callback function whenever users click the backdrop |
-| open | `boolean` | - | Controls whether the dialog is visible or not |
-| scrollable | `boolean` | **false** | Toggles the ability to scroll the background |
+| onCancel | `ReactEventHandler<HTMLDialogElement>` | Required when `disableEscapeKey` is omitted | Handles the native cancellation event |
+| onClickBackdrop | `() => void` | - | Runs when the user presses the mouse button on the backdrop |
+| open | `boolean` | Required | Controls when the dialog is shown as a modal |
+| scrollable | `boolean` | **false** | Allows the background to scroll while the dialog is open |
+| size | `small` \| `medium` \| `large` | Content-sized | Sets the dialog's responsive width |

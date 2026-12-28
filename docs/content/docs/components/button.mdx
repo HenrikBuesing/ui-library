@@ -20,8 +20,7 @@ The button component offers three distinct variants: `filled`, `outlined` and `t
 />
 
 <Callout type={'info'}>
-Each variant can be converted into a link-button by providing the `href` prop. This allows the button to function as a
-clickable link while maintaining its button style and behavior.
+Pass `href` to render an anchor with the selected button style. Use `target` to set where the link opens.
 </Callout>
 
 ## Filled
@@ -139,11 +138,15 @@ The custom color must be a valid HEX value, either three or six characters long 
 | `children` | `ReactNode` | Required | Button content. |
 | `color` | `info` \| `success` \| `warning` \| `error` \| HEX color | `info` | Use a status color or a custom HEX color. |
 | `dark` | `boolean` | `false` | Use the dark-mode style. |
-| `disabled` | `boolean` | `false` | Disable the native button. |
+| `disabled` | `boolean` | `false` | Disable interaction in button mode. In link mode this applies disabled styling and the link remains navigable. |
 | `href` | `string` | None | Render a link and set its destination. |
+| `ref` | `Ref<HTMLButtonElement>` or `Ref<HTMLAnchorElement>` | None | Reference to the element rendered for the selected mode. |
 | `rounded` | `boolean` | `false` | Use a rounded border radius. |
 | `size` | `small` \| `medium` \| `large` | `medium` | Set the button size. |
 | `target` | `_self` \| `_blank` \| `_parent` \| `_top` \| `_unfencedTop` | None | Set the browsing context when `href` is provided. |
 | `variant` | `filled` \| `outlined` \| `text` | Required | Set the button variant. |
 
-The native button also accepts standard HTML button props such as `onClick` and `type`.
+<Callout type={'info'}>
+  In button mode, standard button props such as `onClick` and `type` are forwarded. The default `type` is `button`.
+  In link mode, use `href`, `target`, `id`, and `title` for the anchor.
+</Callout>

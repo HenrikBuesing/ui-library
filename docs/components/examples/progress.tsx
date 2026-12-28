@@ -81,7 +81,7 @@ export function LinearSize() {
     <PreviewRow>
       <LinearProgress height={3} dark={dark}/>
       <LinearProgress height={6} dark={dark}/>
-      <LinearProgress height={'9px'} dark={dark}/>
+      <LinearProgress height={'9px'} width={'8rem'} dark={dark}/>
     </PreviewRow>
   );
 }

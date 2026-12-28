@@ -5,44 +5,56 @@ description: Showcase and usage guide of the accordion component
 
 import DefaultAccordion, {AccordionCustom, AccordionSingle} from '@/components/examples/accordion';
 
-The accordion component is used to stack multiple `<Details/>` components.
+`Accordion` takes an array of direct [`Details`](/docs/components/details) children. Give each child a `summary` and
+its own content.
 
 <DefaultAccordion/>
 
 ```tsx
 <Accordion>
-  <Details>...</Details>
-  <Details>...</Details>
-  <Details>...</Details>
+  <Details summary={'First option'}>First panel content</Details>
+  <Details summary={'Second option'}>Second panel content</Details>
+  <Details summary={'Third option'}>Third panel content</Details>
 </Accordion>
 ```
 
 ## Options
 
-The props `icon`, `iconPosition` & `divider` allow you to customize the styling of all details components within the accordion.
-Please refer to the [details documentation](/docs/components/details) to learn more about what each option does.
+Set `dark`, `divider`, `icon`, or `iconPosition` on `Accordion` to share those settings across its panels. A `Details`
+child can override each setting.
 
 <AccordionCustom/>
 
 ```tsx
 <Accordion divider icon={plusIcon} iconPosition={'end'}>
-  <Details>...</Details>
-  <Details>...</Details>
-  <Details>...</Details>
+  <Details summary={'First option'}>First panel content</Details>
+  <Details summary={'Second option'}>Second panel content</Details>
+  <Details summary={'Third option'}>Third panel content</Details>
 </Accordion>
 ```
 
 ## Expanded state
 
-By default, every detail can be expanded independently.
-Use the `name` prop if only one detail should be open at the same time.
+Panels expand independently by default. Give the accordion a `name` to allow one panel to open at a time. Use a distinct
+name for each accordion, and set `open` on a `Details` child to start with that panel expanded.
 
 <AccordionSingle/>
 
 ```tsx
 <Accordion name={'single-select'}>
-  <Details>...</Details>
-  <Details>...</Details>
-  <Details>...</Details>
+  <Details summary={'First option'}>First panel content</Details>
+  <Details summary={'Second option'} open>Second panel content</Details>
+  <Details summary={'Third option'}>Third panel content</Details>
 </Accordion>
 ```
+
+## Props
+
+| Name | Type | Default | Description |
+| --- | --- | --- | --- |
+| children | `Details` elements | Required | Panels to render as direct children |
+| dark | `boolean` | `false` | Uses the dark-mode style for the panels |
+| divider | `boolean` | `false` | Adds a divider between each summary and its content |
+| icon | `ReactNode` | Chevron | Sets the panels' toggle icon |
+| iconPosition | `start` \| `end` | `start` | Sets the position of the toggle icon |
+| name | `string` | - | Gives the panels a shared group name |

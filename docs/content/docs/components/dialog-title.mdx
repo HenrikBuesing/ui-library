@@ -37,13 +37,15 @@ This component is a utility component designed for the [`Dialog`](/docs/componen
 
 ## Customization
 
-The background-color of the dialog-title can be changed based on the dialog's context.
+Use a status color or a custom three- or six-digit hex color for the title background. For custom colors, the
+component chooses black or white text.
 
 <PreviewRow>
   <DialogTitleColor color={'info'}/>
   <DialogTitleColor color={'success'}/>
   <DialogTitleColor color={'warning'}/>
   <DialogTitleColor color={'error'}/>
+  <DialogTitleColor color={'#37edde'}/>
 </PreviewRow>
 
 <CodeDetails
@@ -51,7 +53,7 @@ The background-color of the dialog-title can be changed based on the dialog's co
   code={`<Button variant={'outlined'} onClick={() => {setIsVisible(true)}}>Show Dialog</Button>
 
   <Dialog size={'small'} open={isVisible} onCancel={() => setIsVisible(false)}>
-    <DialogTitle color={'success'}>Dialog title</DialogTitle> // one of 'info' | 'success' | 'warning' | 'error'
+    <DialogTitle color={'#37edde'}>Dialog title</DialogTitle> // or one of 'info' | 'success' | 'warning' | 'error'
 
     <DialogContent>Content</DialogContent>
 
@@ -63,7 +65,7 @@ The background-color of the dialog-title can be changed based on the dialog's co
 
 ## Accessibility
 
-Use the `id` prop in combination with the dialog's `labelledby` prop to add additional context for Accessibility-Tools.
+Match the title's `id` with the dialog's `labelledby` prop to give the dialog an accessible name.
 
 <DialogAC/>
 
@@ -86,6 +88,6 @@ Use the `id` prop in combination with the dialog's `labelledby` prop to add addi
 
 | Name | Type | Default | Description |
 | --- | --- | --- | --- |
-| children | `node` | - | Content of the component |
-| color | `info` \| `success` \| `warning` \| `error` | - | Set the color of the component |
+| children | `ReactNode` | Required | Title content |
+| color | `info` \| `success` \| `warning` \| `error` \| hex color | Transparent | Sets the title background color |
 | id | `string` | - | Set the `id` attribute |

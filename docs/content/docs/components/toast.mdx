@@ -14,13 +14,8 @@ unobtrusive manner.
 
 ## Provider
 
-The `ToastProvider` serves as a wrapper container for displaying toasts. It allows you to configure global settings
-that apply to all toasts, unless overridden by individual toast-specific options. Additionally, it allows you to control
-the on-screen positioning of the toasts.
-
-<Callout type={'info'}>
-  The provider should ideally be set at the root level. However, for the sake of simplicity, it is currently wrapping only the specific showcase content.
-</Callout>
+Wrap the part of your app that creates toasts in `ToastProvider`. Call `useToastContext` from a component inside the
+provider. The provider sets the position and default options for its toasts.
 
 ### Alignment
 
@@ -69,8 +64,9 @@ By default the global option is set to `false`.
 
 #### Limit
 
-The `limit` option overrides the default (4) limit of active toasts on screen. \
-If the limit is reached, the oldest toast will be removed.
+`limit` is the maximum number of visible toasts and defaults to `4`. When the stack is full, the oldest visible toast
+starts closing, and a queued toast takes its place after the fade-out. If several toasts are queued quickly, the
+provider keeps the newest pending toasts. The limit is rounded down to a whole number with a minimum of `1`.
 
 ```tsx
 <ToastProvider limit={5}>
@@ -80,8 +76,8 @@ If the limit is reached, the oldest toast will be removed.
 
 #### Timeout
 
-The `timeout` specifies when a toast should disappear. Use `persistent` to prevent toasts from disappearing. \
-By default the global option is set to `5000`.
+`timeout` sets the delay in milliseconds before a visible toast begins closing. The default is `5000`. Use `'persistent'`
+to keep toasts visible until they are dismissed, closed in code, or replaced when the stack reaches its limit.
 
 ```tsx
 // set the timeout in ms or use 'persistent' to disable the timeout
@@ -96,28 +92,33 @@ By default the global option is set to `5000`.
 
 ## Adding toasts
 
-To add toasts you need to use the `queueToast` function. \
-Individual toast options will be preferred over the global options.
+`queueToast(message, options?)` accepts a string message and optional `ToastOptions`. Per-toast options override the
+provider defaults. The function returns a string ID that you can pass to `closeToast`.
 
 ```tsx
-const {queueToast} = useToastContext();
+function SaveNotice() {
+  const { queueToast } = useToastContext();
 
-queueToast('toast message', {timeout: 3000}); // optionally add toast options
+  return (
+    <Button variant="outlined" onClick={() => queueToast('Changes saved', { variant: 'success' })}>
+      Show toast
+    </Button>
+  );
+}
+
+export function App() {
+  return (
+    <ToastProvider>
+      <SaveNotice />
+    </ToastProvider>
+  );
+}
 ```
-
-The function returns the toast's ID, which is required for removing it programmatically.
 
 ## Removing toasts
 
-To remove toasts programmatically use the `closeToast` function. \
-If you do not provide an ID, every currently active toast will be removed.
-
-```tsx
-const {closeToast} = useToastContext();
-
-closeToast('foo'); // ID returned from queueToast func
-closeToast(); // remove every active toast
-```
+Call `closeToast(id)` to close a visible toast using the ID returned by `queueToast`. Call `closeToast()` to close all
+currently visible toasts. Pending toasts can still appear as slots free up.
 
 ## Toast options
 
@@ -133,12 +134,13 @@ Add custom actions to the toast.
 
 <CodeDetails
   lang="tsx"
-  code={`queueToast('Toast notification', {action: <Button variant={'text'} onClick={() => closeToast()}>Close</Button>});`}
+  code={`queueToast('Toast notification', {action: <Button variant={'text'} onClick={() => closeToast()}>Close all</Button>});`}
 />
 
 ### CloseCallback
 
-Callback function that runs after the toast closes automatically or after clicking the close button.
+`closeCallback` runs after the toast finishes closing. This includes timeouts, dismissal, calls to `closeToast`, and
+replacement when the stack reaches its limit.
 
 <Provider>
   <ToastWithCloseCallback />
@@ -178,7 +180,7 @@ it is provided.
 
 ### Timeout
 
-The `timeout` specifies when a toast should disappear. Use `persistent` to prevent toasts from disappearing.
+Set the delay in milliseconds for this toast, or use `'persistent'` to disable its timer.
 
 <Provider>
   <SimpleToast options={{timeout: 'persistent', dismissible: true}}/>
