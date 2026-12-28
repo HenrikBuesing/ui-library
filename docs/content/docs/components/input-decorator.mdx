@@ -42,7 +42,7 @@ This component is a utility component designed for the [`Input`](/docs/component
 />
 
 <Callout type={'warning'}>
-  Since `InputDecorator` is a utility component, using it outside the `input` component will just render the content of the decorator:
+  Use `InputDecorator` inside `Input` to position it in the field. On its own, it renders a wrapper around its content.
 
   <Deco/>
 
@@ -55,8 +55,7 @@ This component is a utility component designed for the [`Input`](/docs/component
 
 ## Content
 
-The `decorator` component is intended to be used with the standard `svg` & `img` elements or a string as it's content.
-Alternatively, you can use third-party icon components such as [fontawesome icons](https://fontawesome.com).
+Use text, an image, or an icon as the decorator's content.
 
 <DecoContent/>
 
@@ -166,10 +165,27 @@ The decorator can be hidden when the `input` is neither focused nor contains a v
   </Input>`}
 />
 
+## Click action
+
+Pass `onClick` to render the decorator as a button. It inherits the disabled state of its parent `Input`.
+
+```tsx
+export function SearchInput() {
+  const [query, setQuery] = useState('');
+
+  return (
+    <Input label="Search" variant="outlined" value={query} onChange={(event) => setQuery(event.target.value)}>
+      <InputDecorator onClick={() => setQuery('')}>Clear</InputDecorator>
+    </Input>
+  );
+}
+```
+
 ## Props
 
 | Name | Type | Default | Description |
 | --- | --- | --- | --- |
-| children | `node` | - | Content of the component |
-| onFocus | `boolean` | **false** | Only shows the component when focusing on the parent `input` |
+| children | `ReactNode` | Required | Decorator content |
+| onClick | `() => void` | - | Renders a button and handles its activation |
+| onFocus | `boolean` | **false** | Shows the decorator when the input is focused or has a value |
 | position | `start` \| `end` | **end** | Position of the component |

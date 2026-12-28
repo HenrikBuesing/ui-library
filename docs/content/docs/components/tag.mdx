@@ -32,7 +32,7 @@ You can either use React children or the `label` prop to set the content.
 
 ## Variants
 
-The input component offers two distinct variants: `filled` and `outlined`.
+The tag has two variants, `filled` and `outlined`.
 
 <TagVariant/>
 
@@ -45,7 +45,7 @@ The input component offers two distinct variants: `filled` and `outlined`.
 
 ## Elevation
 
-The `elevation` prop enables or disables box-shadow styling.
+Set `elevated` to add a box shadow.
 
 <TagElevation/>
 
@@ -75,7 +75,7 @@ The tag component comes in three different sizes: `small`, `medium` and `large`.
 
 ## Color
 
-Each button variant offers predefined color options, along with the ability to set a custom color. Below are the available options:
+Choose a status color or supply a custom three- or six-digit hex color.
 
 <TagColor/>
 
@@ -102,7 +102,7 @@ Each button variant offers predefined color options, along with the ability to s
 
 ## OnClick
 
-Add interactivity by providing an `onClick` function.
+Pass `onClick` to trigger an action, such as applying a filter. A tag with `onClick` and no `href` can be activated by click, Enter, or Space.
 
 <Callout type={'warning'}>
   Tags are **not** intended to function as fully interactive buttons. The `onClick` property should be reserved for simple
@@ -134,11 +134,11 @@ Use the `onDelete` prop to clear filter options or remove the tag from a selecti
   The icon is designed by the [fontawesome team](https://fontawesome.com).
 </Callout>
 
-To customize the icon, use the `deleteIcon` prop.
+Pass a React element as `deleteIcon` to replace the default icon. The component attaches its delete handler to that element.
 
 ## Link
 
-Use the `href` prop  to convert the tag into a link-tag.
+Pass `href` to render the tag as a link. Use `target` to set where the link opens.
 
 <LinkTag/>
 
@@ -152,15 +152,15 @@ Use the `href` prop  to convert the tag into a link-tag.
 
 | Name | Type | Default | Description |
 | --- | --- | --- | --- |
-| children | `node` | - | Content of the component |
-| color | `info` \| `success` \| `warning` \| `error` \| `string` | - | Color of the tag ⚠️ If you use a custom color make sure it is a valid HEX value. |
+| children | `ReactNode` | Required when `label` is omitted | Content of the tag |
+| color | `info` \| `success` \| `warning` \| `error` \| hex color | Required | Sets the tag color |
 | dark | `boolean` | **false** | Use the darkmode style |
-| deleteIcon | `Node` |  | Sets a custom delete icon |
+| deleteIcon | `ReactNode` | Built-in icon | Pass a React element to customize the icon shown with `onDelete` |
 | elevated | `boolean` | **false** | Use the elevated style |
-| href | `string` | - | Set the link target Transforms the tag to a link-tag. |
-| label | `string` | - | Content of the component ⚠️ This is mutually exclusive with the `children` prop. |
-| onClick | `function` | - | Set the onClick handler function. |
-| onDelete | `function` | - | Set the onDelete handler function. |
+| href | `string` | - | Renders a link with this destination |
+| label | `string` | Required when `children` is omitted | Text of the tag |
+| onClick | `() => void` | - | Handles activation for tags without `href` |
+| onDelete | `() => void` | - | Displays a delete icon and handles activation of the icon |
 | size | `small` \| `medium` \| `large` | **medium** | Set the size of the component |
 | target | `_self` \| `_blank` \| `_parent` \| `_top` \| `_unfencedTop` | - | Set the link target ⚠️ This is only available if the `href` prop is set. |
-| variant | `filled` \| `outlined` | - | The variant to use |
+| variant | `filled` \| `outlined` | Required | Sets the tag style |

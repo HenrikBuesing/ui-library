@@ -1,0 +1,76 @@
+---
+title: DatePicker
+description: Usage guide for selecting a date from a calendar
+---
+
+import DefaultDatePicker, {DatePickerRange} from '@/components/examples/date-picker';
+
+`DatePicker` opens a calendar for choosing a day. Keep the selected `Date` in state and use `null` for an empty selection.
+For a field that also accepts typed dates, use [DateInput](/docs/components/date-input).
+
+<DefaultDatePicker/>
+
+<CodeDetails
+  lang="tsx"
+  code={`
+  <DatePicker placeholder="Appointment date" locale="en-GB" value={date} onChange={setDate}/>;
+`}
+/>
+
+## Date bounds and initial month
+
+Use `min` and `max` to limit which dates users can choose. Both endpoints are included. With an empty selection,
+`activeView` sets the initial calendar month. The calendar uses the selected date's month when a selection exists,
+or the current month when both the selection and `activeView` are empty. The month is constrained by the date bounds.
+
+## Locale and date format
+
+Set `locale` to control how the component formats the selected date and calendar labels. Use `dateFormat` to customize
+the date on the trigger and `weekStart` to choose whether the calendar starts on Monday or Sunday.
+
+<Callout type="info">
+  The example opens in April 2028 and allows dates from 10 to 20 April. Pick a day to see the long month name on the trigger.
+</Callout>
+
+<DatePickerRange/>
+
+<CodeDetails
+  lang="tsx"
+  code={`const [date, setDate] = useState<Date | null>(null);
+
+<DatePicker
+  placeholder="Travel date"
+  value={date}
+  onChange={setDate}
+  min={new Date(2028, 3, 10)}
+  max={new Date(2028, 3, 20)}
+  activeView={new Date(2028, 3, 15)}
+  locale="en-GB"
+  dateFormat={{day: 'numeric', month: 'long', year: 'numeric'}}
+  weekStart="sun"
+/>`}
+/>
+
+## Keyboard navigation
+
+Inside the calendar, use the arrow keys to move between days, Home and End to move to the start or end of the week,
+and Page Up or Page Down to change months. Press Enter or Space on a day to select it, or Escape to close the calendar.
+
+## Props
+
+| Name | Type | Default | Description |
+| --- | --- | --- | --- |
+| activeView | `Date` | Current month when `value` is `null` | Sets the starting month for an empty selection |
+| ariaLabels | `{ calendar: string, next: string, previous: string }` | `Date picker`, `Next month`, `Previous month` | Accessible names for the calendar and its month buttons |
+| dark | `boolean` | `false` | Uses the dark-mode style |
+| dateFormat | `Intl.DateTimeFormatOptions` | `{ year: 'numeric', month: '2-digit', day: '2-digit' }` | Formats the date shown on the trigger |
+| defaultDate | `Date` | - | Currently ignored. Set the initial selection through `value` |
+| disabled | `boolean` | `false` | Disables the trigger |
+| locale | `string` | Runtime locale | Formats the selected date and calendar labels |
+| max | `Date` | - | Latest selectable date |
+| min | `Date` | - | Earliest selectable date |
+| onChange | `(date: Date \| null) => void` | Required | Receives the picked date |
+| placeholder | `string` | Required | Label for the date control |
+| value | `Date` \| `null` | Required | Selected date, or `null` for an empty selection |
+| variant | `outlined` \| `basic` | `outlined` | Sets the trigger style |
+| weekStart | `mon` \| `sun` | `mon` | First day of the displayed week |

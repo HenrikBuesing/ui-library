@@ -6,16 +6,16 @@ description: Showcase and usage guide of the switch component
 import DefaultSwitch, {ColorSwitch, SwitchSize} from '@/components/examples/switch';
 
 The switch component is a UI control used to toggle between two distinct states, commonly representing an on/off or
-enabled/disabled setting.
+enabled/disabled setting. It uses a native checkbox input.
 
 <DefaultSwitch/>
 
 <CodeDetails
   lang="tsx"
-  code={`<Switch/>
-  <Switch disabled/>
-  <Switch defaultChecked/>
-  <Switch defaultChecked disabled/>`}
+  code={`<Switch aria-label={'Wi-Fi'}/>
+  <Switch aria-label={'Bluetooth'} disabled/>
+  <Switch aria-label={'Auto-save'} defaultChecked/>
+  <Switch aria-label={'Notifications'} defaultChecked disabled/>`}
 />
 
 ## Size
@@ -33,7 +33,7 @@ The switch component comes in three different sizes: `small`, `medium` and `larg
 
 ## Color
 
-Each button variant offers predefined color options, along with the ability to set a custom color.
+`Switch` defaults to `info`. Use another status color or a CSS `background-color` value to customize it.
 
 <ColorSwitch/>
 
@@ -51,10 +51,11 @@ Each button variant offers predefined color options, along with the ability to s
 
 | Name | Type | Default | Description |
 | --- | --- | --- | --- |
-| color | `string` | - | Color of the button |
+| color | `info` \| `success` \| `warning` \| `error` \| CSS `background-color` | `info` | Sets the checked switch color |
 | dark | `boolean` | **false** | Use the darkmode style |
 | size | `small` \| `medium` \| `large` | **medium** | size of the component |
 
 <Callout type={'info'}>
-  In addition to these props the component uses the default html `input` props (e.g. `checked`).
+  Native input props such as `checked`, `defaultChecked`, `onChange`, and `ref` apply to the underlying checkbox.
+  Give the switch an accessible name with `aria-label` or an associated external label.
 </Callout>

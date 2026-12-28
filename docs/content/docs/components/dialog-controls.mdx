@@ -61,7 +61,7 @@ The position of the children can be either `start`, `end` or `space-between`.
       Dialog content
     </DialogContent>
 
-    <DialogControls position={'start'}> // one of 'start' | 'end' | 'space-between'
+    <DialogControls position={'start'}>
       <Button variant={'text'} onClick={() => {setIsVisible(false)}}>Confirm</Button>
       <Button variant={'text'} color={'error'} onClick={() => {setIsVisible(false)}}>Cancel</Button>
     </DialogControls>
@@ -72,5 +72,5 @@ The position of the children can be either `start`, `end` or `space-between`.
 
 | Name | Type | Default | Description |
 | --- | --- | --- | --- |
-| children | `node` | - | Content of the component |
+| children | `ReactNode` | Required | Dialog actions or other controls |
 | position | `start` \| `end` \| `space-between` | **end** | Position of the children |

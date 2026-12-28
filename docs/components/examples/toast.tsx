@@ -75,7 +75,7 @@ export function TestButton() {
   const {closeToast} = useToastContext();
 
   return (
-    <Button variant={'text'} dark={dark} onClick={() => closeToast()}>Close</Button>
+    <Button variant={'text'} dark={dark} onClick={() => closeToast()}>Close all</Button>
   );
 }
 

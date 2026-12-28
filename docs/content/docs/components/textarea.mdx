@@ -1,5 +1,5 @@
 ---
-title: textarea
+title: Textarea
 description: Showcase and usage guide of the textarea component
 ---
 
@@ -14,9 +14,7 @@ The textarea component allows users to enter and edit multi-line text.
   code={`<Textarea label={'Textarea'} rows={1}/>`}
 />
 
-The `textarea` and `input` components function similarly, with the key differences being that the `textarea` offers
-only a single variant and does not support the `decorator` component.
-For more usage examples, please refer to the [input](/docs/components/input) documentation page.
+`Textarea` uses the outlined style and shares the floating label, help text, and error styling of [`Input`](/docs/components/input).
 
 ## Resize
 
@@ -30,7 +28,7 @@ The textarea can be resized vertically, horizontally, both directions, or can be
 />
 
 <Callout>
-  Use the props `rows` and `cols` to overwrite the default width and height.
+  Use `rows` to set the initial height in lines and `cols` to set the initial width in characters.
 </Callout>
 
 ## Validation
@@ -52,9 +50,9 @@ Use a combination of the error state and helpText prop to give users additional 
 | dark | `boolean` | **false** | Use the darkmode style |
 | error | `boolean` | **false** | Toggle the error state |
 | helpText | `string` | - | Set the help text |
-| label | `string` | - | Set the label text |
+| label | `string` | Required | Sets the floating label |
 | resize | `both` \| `vertical` \| `horizontal` \| `none` | **both** | Define how the textarea can be resized |
 
 <Callout type={'info'}>
-  In addition to these props the component uses the default html `textarea` props (e.g. `rows` & `cols`).
+  Native textarea props such as `rows`, `cols`, `value`, `onChange`, and `ref` apply to the underlying textarea. Use `label` for text shown inside the empty, unfocused field.
 </Callout>

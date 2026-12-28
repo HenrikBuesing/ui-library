@@ -22,7 +22,7 @@ The `alignment` prop controls whether the sidebar menu should open on the left o
 
 ## Icon customisation
 
-The close and open icons can be customized with the `openIcon` and `closeIcon` prop.
+Use `openIcon` and `closeIcon` to replace the icons in the open and close buttons.
 
 <IconBurger/>
 
@@ -33,19 +33,25 @@ The close and open icons can be customized with the `openIcon` and `closeIcon` p
 
 ## MenuHeader & MenuItem
 
-The `MenuHeader` and `MenuItem` components are helper components for the burger menu.
-They accept `children` as props and are only useful in combination with the `BurgerMenu` component.
+`MenuHeader` and `MenuItem` style the sections and entries inside the menu. Both accept `children`. Put links inside
+`MenuItem` when an item should navigate.
 
-<Callout type={'info'}>
-  Every example on this page uses these components.
-</Callout>
+Use `footer` for content below the navigation.
+
+```tsx
+<BurgerMenu alignment="left" footer={<span>UI Library</span>}>
+  <MenuHeader>Resources</MenuHeader>
+  <MenuItem><a href="/docs/components">Components</a></MenuItem>
+</BurgerMenu>
+```
 
 ## Props
 
 | Name | Type | Default | Description |
 | --- | --- | --- | --- |
-| alignment | `left` \| `right` | - | Controls whether the menu will open form the left or right side |
-| children | `node` | - | Content of the component |
-| closeIcon | `node` | - | Customize the close icon |
-| dark | `boolean` | **false** | Use the darkmode style |
-| openIcon | `node` | - | Customize the open icon |
+| alignment | `left` \| `right` | Required | Side of the screen where the menu opens |
+| children | `ReactNode` | Required | Navigation content |
+| closeIcon | `ReactNode` | Built-in icon | Icon for the close button |
+| dark | `boolean` | **false** | Uses the dark-mode style |
+| footer | `ReactNode` | - | Content below the navigation |
+| openIcon | `ReactNode` | Built-in icon | Icon for the open button |

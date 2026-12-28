@@ -57,8 +57,8 @@ The separator between the breadcrumb elements can be freely customized.
 
 ## Collapsed breadcrumbs
 
-The `maxEntries` prop determines how many elements can be visible before they are collapsed.
-By default, the limit is set to `five`.
+Breadcrumbs collapse when the number of entries exceeds `maxEntries`, which defaults to `5`. The expand button reveals
+the full trail.
 
 <BreadcrumbHidden/>
 
@@ -77,8 +77,8 @@ By default, the limit is set to `five`.
 
 ### Collapsed customization
 
-By default, if the breadcrumbs component is in collapsed state, the first element and the last two elements will still be visible.
-Use the `beforeCollapse` & `afterCollapse` props to change the default behaviour.
+By default, the collapsed trail keeps the first entry and the last two entries. Use `beforeCollapse` and `afterCollapse`
+to adjust those counts. Their sum must be less than the number of entries for the trail to collapse.
 
 <BreadcrumbHidden custom/>
 
@@ -102,7 +102,7 @@ Use the `beforeCollapse` & `afterCollapse` props to change the default behaviour
 | afterCollapse | `number` | **2** | Number of elements after the collapse |
 | aria-label | `string` | - | Adds the `aria-label` attribute for the `<nav/>` element wrapping the breadcrumbs |
 | beforeCollapse | `number` | **1** | Number of elements before the collapse |
-| children | `node` | - | Content of the component |
+| children | `ReactNode` | Required | Entries to display in the trail |
 | dark | `boolean` | **false** | Use the darkmode style |
 | expandButtonLabel | `string` | **expand** | Sets the aria-label attribute of the collapse button |
 | highlightLast | `boolean` | **false** | Highlights the last element of the breadcrumbs |

@@ -31,7 +31,7 @@ export function DialogTitleBasic() {
   );
 }
 
-export function DialogTitleColor({color}: { color: 'success' | 'warning' | 'error' | 'info' }) {
+export function DialogTitleColor({color}: { color: 'success' | 'warning' | 'error' | 'info' | `#${string}` }) {
   const dark = usePreviewDarkMode();
   const [isVisible, setIsVisible] = useState(false);
 

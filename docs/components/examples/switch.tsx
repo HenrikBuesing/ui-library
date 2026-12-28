@@ -9,10 +9,10 @@ export default function DefaultSwitch() {
 
   return (
     <PreviewRow>
-      <Switch dark={dark}/>
-      <Switch dark={dark} disabled/>
-      <Switch defaultChecked dark={dark}/>
-      <Switch defaultChecked dark={dark} disabled/>
+      <Switch aria-label={'Wi-Fi'} dark={dark}/>
+      <Switch aria-label={'Bluetooth'} dark={dark} disabled/>
+      <Switch aria-label={'Auto-save'} defaultChecked dark={dark}/>
+      <Switch aria-label={'Notifications'} defaultChecked dark={dark} disabled/>
     </PreviewRow>
   );
 }
