@@ -15,6 +15,7 @@ export default defineConfig(
     test: {
       globals: true,
       environment: 'jsdom',
+      pool: 'vmThreads',
       alias: {
         "@common": path.resolve(import.meta.dirname, './src/components/common/'),
         "@hooks": path.resolve(import.meta.dirname, './src/hooks/'),
